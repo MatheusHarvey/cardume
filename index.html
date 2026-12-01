@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6B3CF5">
+<title>Cardume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap">
+<script>
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDR1-ErWba086v6k3J7VW5V4Zi0C9Wg5c0",
+  authDomain: "amigos-da-onca-ed09f.firebaseapp.com",
+  databaseURL: "https://amigos-da-onca-ed09f-default-rtdb.firebaseio.com",
+  projectId: "amigos-da-onca-ed09f",
+  storageBucket: "amigos-da-onca-ed09f.firebasestorage.app",
+  messagingSenderId: "589886119513",
+  appId: "1:589886119513:web:d3c91b7e4c10d36be3db48"
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-database-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* Cardume — baralho. Formato: "nível|tipo|% cringe segundo o INPEC|texto"
+   Níveis: 1 dia a dia · 2 constrangimento · 3 ácido · 4 South Park · 5 humor negro
+   Tipos: s = situação · g = gosto (objeto, comida, cultura pop) */
+window.ITENS = [
+/* ---------- 1. Dia a dia ---------- */
+"1|s|35|Chover num enterro",
+"1|s|8|Cagar sem sujar o cu",
+"1|s|64|Chupar picolé na frente dos amigos",
+"1|s|71|Pegar o último pedaço de pizza sem perguntar",
+"1|s|58|Chegar adiantado numa festa",
+"1|s|83|Comer pão de queijo com garfo e faca",
+"1|s|77|Bater palma quando o avião pousa",
+"1|s|41|Responder áudio com áudio",
+"1|s|52|Dormir de meia",
+"1|s|22|Tomar banho de noite e de manhã",
+"1|s|69|Colocar ketchup na pizza",
+"1|s|61|Andar de patinete elétrico na Paulista",
+"1|s|94|Cortar as unhas no ônibus",
+"1|s|47|Ler os termos de uso inteiros",
+"1|s|29|Comer o recheio do biscoito primeiro",
+"1|s|81|Usar óculos escuros dentro do shopping",
+"1|s|76|Falar 'gratidão' sem ironia",
+"1|s|18|Guardar sacola de mercado dentro de outra sacola",
+"1|g|31|Um DVD do Michael Jackson",
+"1|g|38|Clube das Winx",
+"1|g|55|Pochete",
+"1|g|79|Crocs com meia",
+"1|g|27|Um Tamagotchi",
+"1|g|24|Pão com leite condensado",
+"1|g|44|Um CD do Calcinha Preta",
+"1|g|73|Uma camiseta de banda que você nunca ouviu",
+"1|g|46|Sandália Melissa com cheirinho",
+"1|g|15|Um pote de sorvete cheio de feijão",
+"1|g|51|Toalhinha de crochê em cima da televisão",
+"1|g|20|Um Nokia tijolão",
+"1|g|62|Abacaxi na pizza",
+"1|g|26|Um vinil do Roberto Carlos",
+"1|g|49|Um bichinho de pelúcia aos 30 anos",
+
+/* ---------- 2. Constrangimento social ---------- */
+"2|s|88|Chamar a professora de mãe",
+"2|s|91|Acenar para alguém que estava acenando para outra pessoa",
+"2|s|57|Dar ré no estacionamento com a fila toda olhando",
+"2|s|85|Dizer 'você também' quando o garçom deseja bom apetite",
+"2|s|66|Peidar na aula de yoga",
+"2|s|72|Mandar print da conversa para a própria pessoa da conversa",
+"2|s|89|Curtir uma foto de 2014 enquanto stalkeia",
+"2|s|72|Chorar no Uber",
+"2|s|63|Cantar alto com fone e todo mundo ouvir",
+"2|s|34|Rir sozinho no ônibus lendo meme",
+"2|s|90|Chegar de branco num casamento",
+"2|s|84|Postar indireta para o ex",
+"2|s|87|Fazer dancinha de TikTok no meio da rua",
+"2|s|43|Apresentar o namorado novo no almoço de domingo",
+"2|s|68|Pedir para trocar a música na festa dos outros",
+"2|s|80|Dar like no próprio post",
+"2|s|21|Ir sozinho ao cinema",
+"2|s|54|Fingir que está no celular para não cumprimentar alguém",
+"2|g|92|Uma tatuagem com o nome do ex",
+"2|g|59|Um perfil fake para stalkear",
+"2|g|70|Uma foto de perfil com filtro de cachorro",
+"2|g|37|Um álbum da Copa completo aos 35 anos",
+"2|g|76|Um pôster do Justin Bieber no quarto de adulto",
+"2|g|67|Um adesivo 'Deus é fiel' no carro rebaixado",
+"2|g|74|Um anel de compromisso de prata do camelô",
+"2|g|82|Uma camiseta com a própria cara",
+"2|g|86|Um curso de coach comprado no cartão",
+"2|g|61|Um carro com som mais caro que o carro",
+"2|g|53|Um diploma de inglês que nunca foi usado",
+"2|g|78|Um fanfic que você escreveu aos 14 anos",
+"2|g|81|Um quadro 'Live, Laugh, Love' na sala",
+
+/* ---------- 3. Ácido ---------- */
+"3|s|42|Transar com a TV ligada no Jornal Nacional",
+"3|s|79|Ficar com o ex do melhor amigo",
+"3|s|63|Mandar nude com o rosto aparecendo",
+"3|s|57|Fingir orgasmo para acabar logo",
+"3|s|74|Pedir aumento chorando",
+"3|s|39|Ir trabalhar de ressaca e fingir enxaqueca",
+"3|s|88|Pegar dinheiro emprestado da avó para apostar no Tigrinho",
+"3|s|77|Terminar namoro por mensagem",
+"3|s|71|Ficar com alguém só para ganhar uma discussão",
+"3|s|36|Transar no banheiro da balada",
+"3|s|33|Sair do grupo da família no Natal",
+"3|s|69|Ver o histórico do celular do parceiro dormindo",
+"3|s|85|Pedir Pix de volta depois de terminar",
+"3|s|81|Contar para a mãe que perdeu a virgindade",
+"3|s|45|Fazer exame de DNA por curiosidade",
+"3|s|66|Mentir a idade no Tinder",
+"3|s|32|Pegar o carro do pai escondido para um encontro",
+"3|s|48|Fazer ménage com casal de amigos",
+"3|s|64|Usar o cartão da empresa no motel",
+"3|g|58|Um vibrador da Hello Kitty",
+"3|g|62|Uma camisinha de sabor tutti-frutti",
+"3|g|54|Um OnlyFans de pés",
+"3|g|71|Uma cueca de oncinha",
+"3|g|75|Um boleto de 12 parcelas de um iPhone que quebrou",
+"3|g|40|Um par de algemas felpudas",
+"3|g|83|Um print de conversa vazado no grupo",
+"3|g|67|Um teste de gravidez dentro da bolsa do motel",
+"3|g|87|Um cartão de crédito bloqueado pelo Tigrinho",
+"3|g|43|Uma calcinha comestível",
+"3|g|46|Um sex shop no nome do pastor",
+"3|g|72|Um cinto de castidade com Bluetooth",
+"3|g|90|Uma boneca inflável com nome de batismo",
+"3|g|52|Um seguro de vida no nome do sogro",
+
+/* ---------- 4. South Park ---------- */
+"4|s|70|Um pastor vendendo terreno no céu em 12 vezes",
+"4|s|65|Batizar o filho de Pix",
+"4|s|25|Ser abduzido e avaliar os alienígenas com 3 estrelas",
+"4|s|57|Um coach ensinando a ganhar dinheiro com o próprio velório",
+"4|s|78|Um político chorando no horário eleitoral com cebola no bolso",
+"4|s|60|Abrir uma igreja para não pagar imposto",
+"4|s|37|Um padre fazendo live jogando Free Fire",
+"4|s|23|Ganhar a Mega-Sena e continuar no emprego por pirraça",
+"4|s|30|O papa curtindo uma foto sua no Instagram",
+"4|s|56|Clonar o cachorro que morreu",
+"4|s|82|Pedir música no Fantástico para o ex",
+"4|s|48|Transformar a sogra em assistente virtual",
+"4|s|74|Votar no candidato pela foto do santinho",
+"4|s|66|Um bilionário comprando a Lua e cobrando pedágio",
+"4|s|28|Um terraplanista dando a volta ao mundo para provar que não dá",
+"4|s|19|Um robô aspirador entrando em depressão",
+"4|s|41|Jesus voltando e sendo cancelado por um tuíte antigo",
+"4|s|47|Um influencer chorando porque perdeu o patrocínio de bet",
+"4|s|62|O Detran perdendo a sua carteira de motorista e te multando",
+"4|g|68|Um terreno no céu em 12x sem juros",
+"4|g|34|Uma água benta sabor cereja",
+"4|g|76|Um NFT da carteira de trabalho",
+"4|g|80|Um curso de cura quântica com certificado",
+"4|g|22|Uma estatueta do Zé Gotinha em tamanho real",
+"4|g|59|Um consórcio de caixão",
+"4|g|71|Uma bíblia com capa de pelúcia e luz de LED",
+"4|g|63|Um chip implantado pelo Elon na sua avó",
+"4|g|77|Um curso de ficar rico vendido por alguém pobre",
+"4|g|69|Uma camiseta 'Eu sobrevivi ao Mercúrio retrógrado'",
+"4|g|30|Um ingresso para o show de reencontro do Mamonas no metaverso",
+"4|g|44|Um sofá de couro de capivara sintética",
+"4|g|55|Um kit de orações em formato de podcast",
+
+/* ---------- 5. Humor negro ---------- */
+"5|s|61|Rir no velório da sogra",
+"5|s|73|Pedir Wi-Fi no velório",
+"5|s|85|Fazer live do enterro com link de doação",
+"5|s|27|Usar o dinheiro do caixão para fazer a festa de despedida",
+"5|s|79|Colocar o avô no asilo e alugar o quarto dele no Airbnb",
+"5|s|64|Ler o testamento antes do enterro",
+"5|s|81|Brigar pela herança dentro do velório",
+"5|s|46|Reaproveitar as flores do velório no casamento",
+"5|s|88|Pedir o cadáver do pai para empalhar",
+"5|s|39|Espalhar as cinzas da avó no mar e errar o vento",
+"5|s|83|Mandar 'kkkk' no grupo da família depois da notícia de morte",
+"5|s|17|Planejar o próprio funeral com DJ e open bar",
+"5|s|58|Usar a morte do cachorro para faltar no trabalho pela terceira vez",
+"5|s|76|Pedir divórcio no hospital, na UTI",
+"5|s|70|Descobrir que o pai tem outra família no velório dele",
+"5|s|24|Dar autógrafo no próprio velório, aparecendo em holograma",
+"5|s|67|Pegar o celular do morto para ver as últimas mensagens",
+"5|s|50|Morrer no meio do 'parabéns pra você'",
+"5|g|35|Uma urna funerária com caixinha de som Bluetooth",
+"5|g|53|Uma coroa de flores escrito 'Já vai tarde'",
+"5|g|31|Um caixão de papelão reciclado",
+"5|g|29|Um velório com tema de festa à fantasia",
+"5|g|57|Uma lápide com QR Code para o Instagram",
+"5|g|49|Um seguro funeral com cashback",
+"5|g|62|Uma dentadura do avô que virou chaveiro",
+"5|g|74|Um testamento em áudio de 40 minutos no WhatsApp",
+"5|g|86|Um colar feito com as cinzas do ex",
+"5|g|38|Um jazigo com vista para o mar em Praia Grande",
+"5|g|60|Um cemitério com programa de pontos",
+"5|g|72|Um coração de vidro com o último suspiro da avó",
+"5|g|21|Uma playlist do Spotify chamada 'Para tocar no meu enterro'",
+/* ---------- v3: +15 por nível ---------- */
+"1|s|35|Desligar a câmera na reunião",
+"1|s|20|Falar bom dia no elevador",
+"1|s|62|Tirar foto da comida antes de comer",
+"1|s|18|Ouvir áudio na velocidade 2x",
+"1|s|86|Usar meia com sandália de couro",
+"1|s|24|Comer a pele do frango",
+"1|s|57|Abrir o guarda-chuva na garoa",
+"1|s|38|Responder com 'kkk' de três letras só",
+"1|s|47|Pedir pizza de brigadeiro",
+"1|g|80|Tênis com luzinha de LED",
+"1|g|33|Um Fiat Uno com escada no teto",
+"1|g|22|Sorvete de flocos",
+"1|g|58|Uma camisa polo listrada",
+"1|g|41|Bolacha de água e sal",
+"1|g|29|Um álbum de figurinhas do Chaves",
+"2|s|40|Chamar o garçom de 'amigo'",
+"2|s|92|Errar o nome do sogro no primeiro almoço",
+"2|s|78|Mandar 'te amo' no grupo errado",
+"2|s|83|Escorregar na frente do crush",
+"2|s|48|Dormir no ônibus e acordar no ponto final",
+"2|s|74|Rir de uma piada que ninguém entendeu",
+"2|s|88|Ser marcado numa foto de 2009",
+"2|s|81|Ter o histórico de pesquisa aberto no projetor",
+"2|s|70|Tropeçar na escada rolante do shopping",
+"2|g|72|Uma camiseta 'Sobrevivi à Black Friday'",
+"2|g|90|Um vídeo seu dançando no casamento da prima",
+"2|g|76|Um áudio seu cantando que foi parar no grupo",
+"2|g|63|A foto 3x4 do seu primeiro RG",
+"2|g|84|Um poema de amor que você postou no Facebook",
+"2|g|69|Um apelido de infância que a família ainda usa",
+"3|s|58|Transar no carro na garagem do prédio",
+"3|s|85|Gemer o nome do ex",
+"3|s|74|Ficar com dois amigos da mesma roda na mesma festa",
+"3|s|80|Dar o golpe do baú",
+"3|s|39|Pedir demissão por e-mail às 3 da manhã",
+"3|s|68|Fazer sexting no horário de trabalho",
+"3|s|55|Fingir que está doente para faltar no aniversário da sogra",
+"3|s|93|Mandar nude por engano para o chefe",
+"3|s|47|Ir ao motel sozinho só para usar a banheira",
+"3|g|57|Um lubrificante sabor caipirinha",
+"3|g|79|Um cartão fidelidade do motel",
+"3|g|70|Uma fantasia de enfermeira guardada desde o Carnaval de 2015",
+"3|g|88|Um nude de 2013 com filtro do Instagram",
+"3|g|64|Um perfil de Tinder com foto de formatura",
+"3|g|45|Um cofrinho escrito 'fundo do divórcio'",
+"4|s|72|Um influencer vendendo curso de como virar influencer",
+"4|s|58|O governo criando um imposto sobre memes",
+"4|s|35|Um gato sendo eleito vereador",
+"4|s|69|Um pastor pedindo Pix por aproximação",
+"4|s|81|Uma bet patrocinando o velório",
+"4|s|44|A ONU convocando reunião de emergência por causa do grupo da sua família",
+"4|s|63|Um robô de atendimento pedindo demissão por estresse",
+"4|s|21|Um ET pedindo asilo no Brasil por causa do pão de queijo",
+"4|s|76|Um coach de relacionamento com cinco divórcios",
+"4|g|83|Uma criptomoeda com a cara do seu tio",
+"4|g|61|Um carregador de celular abençoado",
+"4|g|52|Um seguro contra olho gordo",
+"4|g|74|Uma pulseira de energia que promete quitar dívidas",
+"4|g|38|Um drone que entrega coxinha",
+"4|g|66|Um terço com GPS",
+"5|s|52|Pedir desconto na funerária com cupom",
+"5|s|74|Postar selfie com o caixão aberto",
+"5|s|30|Usar a senha do Wi-Fi do falecido",
+"5|s|66|Vender os móveis do avô antes da missa de sétimo dia",
+"5|s|58|Contratar carpideira pelo aplicativo",
+"5|s|71|Fazer stories do velório com música animada",
+"5|s|88|Marcar o morto no post de despedida",
+"5|s|47|Reservar o jazigo da família na Black Friday",
+"5|s|62|Levar marmita para o velório",
+"5|g|56|Um caixão com porta-copos",
+"5|g|69|Um epitáfio escrito 'volto já'",
+"5|g|42|Uma coroa de flores com patrocínio",
+"5|g|81|Um pen drive com o histórico do falecido",
+"5|g|35|Uma urna em formato de troféu",
+"5|g|63|Um velório com DJ de piseiro"
+];
+
+</script>
+<style>
+/* Layout: o fundo do mar. A TV é um aquário dividido ao meio — Cringe à esquerda em coral, Based à direita em verde-limão.
+   Cada jogador é um peixe; o cardume maior se protege, quem fica sozinho leva a mordida. Visual único, escuro por escolha. */
+:root{
+  --mar-1:#04192B; --mar-2:#0A3A55; --mar-3:#11506F; --espuma:#E8F6F3; --suave:#8FB3C4; --linha:rgba(232,246,243,.16);
+  --based:#B8F03C; --based-esc:#5E8A00; --cringe:#FF6B8B; --cringe-esc:#B8264A; --tubarao:#8AA1B1; --sangue:#FF3B3B; --ouro:#FFD166;
+  --f-titulo:"Lilita One","Arial Rounded MT Bold","Trebuchet MS",sans-serif;
+  --f-texto:"Figtree","Segoe UI",Arial,sans-serif;
+  color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html,body{background:var(--mar-1);color:var(--espuma)}
+body{margin:0;font-family:var(--f-texto);font-size:17px;line-height:1.4;min-height:100vh;
+  background:radial-gradient(120% 60% at 50% 0%,var(--mar-3),transparent 60%),linear-gradient(var(--mar-2),var(--mar-1) 70%)}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+[hidden]{display:none!important}
+
+.app{max-width:1400px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 40px;display:grid;gap:18px}
+.app.fone{max-width:520px}
+.topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-family:var(--f-titulo);font-weight:400;font-size:clamp(36px,5.5vw,60px);line-height:.9;letter-spacing:.01em}
+.logo span{color:var(--based)}
+.sub{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--linha);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.chip.n1{border-color:#7FD4E8;color:#7FD4E8}.chip.n2{border-color:#9EE6A7;color:#9EE6A7}.chip.n3{border-color:var(--ouro);color:var(--ouro)}.chip.n4{border-color:#FF9F5A;color:#FF9F5A}.chip.n5{border-color:var(--sangue);color:#fff;background:var(--sangue)}
+.rotulo{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.nota{font-size:15px;color:var(--suave);max-width:66ch}
+.nota b{color:var(--espuma)}
+.painel{background:rgba(4,25,43,.55);border:1px solid var(--linha);border-radius:18px;padding:clamp(16px,2.2vw,26px);display:grid;gap:14px;align-content:start;min-width:0}
+.chamada{font-family:var(--f-titulo);font-weight:400;font-size:clamp(34px,5vw,60px);line-height:.95;text-wrap:balance}
+.btn{background:var(--espuma);color:var(--mar-1);border:0;border-radius:999px;font-weight:900;font-size:17px;padding:12px 22px;min-height:50px}
+.btn.sec{background:transparent;color:var(--espuma);border:1.5px solid var(--linha)}
+.btn.mini{font-size:14px;padding:6px 14px;min-height:38px}
+.btn.largo{width:100%}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:transparent;border:1.5px solid var(--linha);border-radius:999px;padding:7px 14px;font-weight:800;min-height:42px}
+.seg button[aria-pressed="true"]{background:var(--espuma);border-color:var(--espuma);color:var(--mar-1)}
+input[type=text]{background:rgba(232,246,243,.08);border:1.5px solid var(--linha);border-radius:12px;padding:10px 14px;min-height:52px;width:100%;min-width:0;font-size:18px}
+.linha-form{display:flex;gap:8px;flex-wrap:wrap}
+.linha-form input{flex:1 1 180px}
+
+/* lobby */
+.lobby{display:grid;gap:18px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media (max-width:860px){.lobby{grid-template-columns:minmax(0,1fr)}}
+.entrada{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+@media (max-width:560px){.entrada{grid-template-columns:minmax(0,1fr)}}
+.qr{background:#fff;padding:10px;border-radius:14px;width:max-content;color:#000}
+.qr img,.qr canvas{display:block;width:180px;height:180px}
+.codigo{font-family:var(--f-titulo);font-size:clamp(56px,8vw,90px);line-height:.9;letter-spacing:.08em;color:var(--based)}
+.endereco{font-size:13px;color:var(--suave);overflow-wrap:anywhere}
+.pessoas{display:flex;flex-wrap:wrap;gap:8px}
+.pessoa{display:inline-flex;align-items:center;gap:8px;background:rgba(232,246,243,.08);border-radius:999px;padding:5px 8px 5px 6px;font-weight:800}
+.pessoa .x{background:transparent;border:0;color:var(--suave);font-size:13px;padding:2px 6px}
+
+/* item da rodada */
+.carta{display:grid;gap:10px;justify-items:center;text-align:center}
+.item{font-family:var(--f-titulo);font-weight:400;font-size:clamp(32px,4.4vw,64px);line-height:1;text-wrap:balance;max-width:24ch}
+.tipo{font-size:13px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--mar-1);background:var(--ouro);border-radius:6px;padding:3px 10px}
+.tipo.s{background:var(--suave)}
+.relogio{font-family:var(--f-titulo);font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.relogio.fim{color:var(--sangue)}
+
+/* aquário */
+.aquario{position:relative;height:clamp(340px,46vh,520px);border-radius:24px;overflow:hidden;border:1px solid var(--linha);
+  background:linear-gradient(90deg,rgba(255,107,139,.16),rgba(255,107,139,.05) 48%,rgba(184,240,60,.05) 52%,rgba(184,240,60,.16))}
+.aquario::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--linha)}
+.lado{position:absolute;top:14px;font-family:var(--f-titulo);font-size:clamp(26px,3vw,40px);letter-spacing:.02em}
+.lado.c{left:20px;color:var(--cringe)} .lado.b{right:20px;color:var(--based)}
+.lado small{display:block;font-family:var(--f-texto);font-size:14px;font-weight:800;color:var(--suave);letter-spacing:.06em}
+.peixe{position:absolute;width:118px;margin-left:-59px;margin-top:-34px;display:grid;justify-items:center;gap:2px;
+  transition:left .9s cubic-bezier(.4,1.4,.6,1),top .9s cubic-bezier(.4,1.4,.6,1);z-index:2}
+.peixe svg{width:78px;height:50px;overflow:visible}
+.peixe .nm{font-weight:900;font-size:15px;background:rgba(4,25,43,.75);border-radius:999px;padding:1px 9px;white-space:nowrap;max-width:118px;overflow:hidden;text-overflow:ellipsis}
+.peixe .vidas{font-size:13px;letter-spacing:1px;color:var(--cringe)}
+.peixe .ok{position:absolute;top:-8px;right:20px;width:22px;height:22px;border-radius:50%;background:var(--espuma);color:var(--mar-1);font-weight:900;font-size:14px;display:grid;place-items:center}
+@keyframes nada{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes mordida{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px) rotate(-8deg)}40%{transform:translateX(10px) rotate(8deg)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:no-preference){
+  .peixe svg{animation:nada 2.4s ease-in-out infinite}
+  .peixe.mordido svg{animation:mordida .6s ease-in-out 1s 2}
+}
+.peixe .corpo{display:block;line-height:0}
+.peixe.esq .corpo{transform:scaleX(-1)}
+.peixe.boiando .corpo{transform:scaleY(-1)}
+.peixe.boiando svg{animation:none!important}
+.peixe.mordido .nm{background:var(--sangue)}
+.peixe.boiando .corpo{opacity:.7}
+.peixe.boiando .nm{background:var(--tubarao);color:var(--mar-1)}
+.dente{position:absolute;top:-14px;right:8px;min-width:34px;height:34px;border-radius:999px;display:grid;place-items:center;padding:0 6px;background:var(--sangue);color:#fff;font-family:var(--f-titulo);font-size:18px;z-index:3;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.tubaroes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tubarao{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--tubarao);font-size:15px}
+.tubarao svg{width:34px;height:20px}
+.tubarao b{color:var(--ouro);font-variant-numeric:tabular-nums}
+
+.placa{display:grid;gap:8px;justify-items:center;text-align:center}
+.placa .conta{font-family:var(--f-titulo);font-size:clamp(30px,4vw,52px);line-height:1}
+.placa .conta .c{color:var(--cringe)} .placa .conta .b{color:var(--based)}
+.placa .frase{font-size:clamp(20px,2.2vw,28px);font-weight:800;max-width:46ch;text-wrap:balance}
+.placa .frase b{color:var(--sangue)}
+.jogo{display:grid;gap:16px}
+.em-resultado .aquario{height:clamp(280px,34vh,420px)}
+.em-resultado .item{font-size:clamp(28px,3.4vw,50px)}
+
+
+/* pesquisa INPEC */
+.resultado{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+@media (max-width:1000px){.resultado{grid-template-columns:minmax(0,1fr)}}
+.pesq{background:#F3F6F4;color:#14232D;border-radius:14px;padding:16px 18px;display:grid;gap:9px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:var(--f-texto)}
+.cab-pesq{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#4A5D69}
+.selo{background:#14232D;color:#F3F6F4;border-radius:4px;padding:2px 8px;letter-spacing:.08em}
+.manchete{font-size:clamp(19px,1.9vw,26px);font-weight:600;line-height:1.2}
+.manchete b{font-weight:900}
+.manchete .tc{color:var(--cringe-esc)} .manchete .tb{color:var(--based-esc)}
+.barra-pesq{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center}
+.barra-pesq .rot{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:#4A5D69}
+.trilho{display:flex;height:26px;border-radius:6px;overflow:hidden;background:#D9E2E6}
+.trilho i{display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+.trilho .pc{background:var(--cringe);color:#3A0614} .trilho .pb{background:var(--based);color:#1E2B00}
+.barra-pesq.turma .trilho{outline:2px solid #14232D;outline-offset:1px}
+.ver{font-size:15.5px;font-weight:600}
+.ver b{font-weight:900}
+.rodape-pesq{font-size:11.5px;color:#6B7D88;border-top:1px solid #D9E2E6;padding-top:7px}
+.escala-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start}
+@media (max-width:1000px){.escala-wrap{grid-template-columns:minmax(0,1fr)}}
+.grafico{overflow-x:auto}
+.escala{width:100%;min-width:320px;height:auto;display:block}
+.legenda{padding-left:0;list-style:none;display:grid;gap:3px;font-size:14px;color:var(--suave);max-height:260px;overflow:auto}
+.legenda b{display:inline-block;min-width:22px;color:var(--espuma)}
+
+
+/* v3: fim em duas partes, conquistas, comunicado, expressões */
+.abas{display:flex;gap:4px;justify-content:center;border-bottom:1px solid var(--linha)}
+.abas button{background:transparent;border:0;border-bottom:3px solid transparent;padding:10px 18px;font-weight:900;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.abas button[aria-selected="true"]{color:var(--espuma);border-bottom-color:var(--based)}
+.palco{display:grid;justify-items:center;gap:18px;text-align:center;padding-block:10px 20px}
+.palco .chamada{font-size:clamp(44px,7vw,92px)}
+.vencedor{padding:24px 34px;gap:8px}
+.peixe-grande svg{width:clamp(150px,16vw,220px);height:auto}
+.vencedor .n{font-size:clamp(40px,5vw,64px)}
+.vencedor .vidas-v{font-size:22px;color:var(--cringe);letter-spacing:3px}
+.vencedor .d{font-size:14px;color:var(--suave)}
+@keyframes flutua{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@media (prefers-reduced-motion:no-preference){.peixe-grande svg{animation:flutua 3s ease-in-out infinite}}
+.bloco-fim{display:grid;gap:14px}
+.cab-sec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.conquistas{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.conquista{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;background:linear-gradient(135deg,var(--fundo),rgba(4,25,43,.6));border:1px solid var(--linha);border-radius:16px;padding:14px}
+.medalha{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.18),rgba(4,25,43,.7));border:3px solid #FFD166;box-shadow:inset 0 0 0 4px rgba(4,25,43,.55),0 6px 16px rgba(0,0,0,.35)}
+.de-item .medalha{border-color:var(--suave)}
+.medalha .icone{width:58px;height:58px}
+.conquista .txt{display:grid;gap:3px;min-width:0}
+.conquista .t{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#FFD166}
+.de-item .t{color:var(--suave)}
+.conquista .n{font-family:var(--f-titulo);font-size:24px;line-height:1.05;overflow-wrap:anywhere}
+.conquista .d{font-size:14px;color:var(--suave)}
+.de-item .n{font-family:var(--f-texto);font-weight:900;font-size:18px;line-height:1.2}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){.conquista{animation:entra .45s ease-out both;animation-delay:calc(var(--i)*90ms)}}
+.comunicado{background:#14232D;color:#F3F6F4;border-radius:8px;padding:10px 12px;display:grid;gap:6px}
+.comunicado .selo{background:var(--sangue);color:#fff;width:max-content}
+.comunicado p{font-size:14.5px;font-weight:600}
+.meu-peixe{display:inline-block;width:54px;line-height:0}
+.meu-peixe svg{width:54px;height:auto}
+
+/* fim */
+.podio{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.vencedor{display:grid;justify-items:center;gap:6px;background:rgba(184,240,60,.1);border:2px solid var(--based);border-radius:20px;padding:18px 26px}
+.vencedor svg{width:110px;height:70px}
+.vencedor .n{font-family:var(--f-titulo);font-size:clamp(30px,4vw,48px)}
+.premios{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.premio{background:rgba(4,25,43,.55);border:1px solid var(--linha);border-radius:16px;padding:16px;display:grid;gap:6px;align-content:start}
+.premio .t{font-size:12.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.premio .n{font-family:var(--f-titulo);font-size:26px;line-height:1.05;overflow-wrap:anywhere}
+.premio .d{font-size:14.5px;color:var(--suave)}
+
+/* celular */
+.fone .item{font-size:clamp(28px,8vw,40px)}
+.botoes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.voto{border:0;border-radius:24px;min-height:min(38vh,280px);font-family:var(--f-titulo);font-size:clamp(34px,10vw,48px);display:grid;place-items:center;gap:4px;align-content:center}
+.voto.c{background:var(--cringe);color:#3A0614} .voto.b{background:var(--based);color:#1E2B00}
+.voto small{font-family:var(--f-texto);font-weight:800;font-size:14px;opacity:.75}
+.voto[aria-pressed="true"]{outline:5px solid var(--espuma);outline-offset:3px}
+.voto:disabled:not([aria-pressed="true"]){opacity:.25}
+.status{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.coracoes{font-size:20px;letter-spacing:2px;color:var(--cringe)}
+.grande{font-family:var(--f-titulo);font-size:clamp(36px,11vw,56px);line-height:.95;text-align:center}
+.grande.ok{color:var(--based)} .grande.nao{color:var(--sangue)}
+.alvos{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.alvo{background:rgba(232,246,243,.08);border:2px solid var(--linha);border-radius:14px;padding:14px;font-weight:900;font-size:18px;min-height:58px}
+.alvo[aria-pressed="true"]{border-color:var(--sangue);color:var(--sangue)}
+
+/* =========================================================
+   VISUAL F · FESTA
+   Fundo roxo com bolhas, tudo em adesivo: contorno de 3–4 px em tinta, sombra chapada deslocada,
+   cartelas levemente tortas. Baloo 2 nos títulos, Nunito no texto.
+   ========================================================= */
+:root{
+  --roxo:#6B3CF5; --roxo-2:#5A2BE0; --roxo-3:#7E55FF; --roxo-claro:#8F6BFF;
+  --tinta:#1B1035; --papel:#FFFFFF; --amarelo:#FFE14D; --rosa:#FF5FA2; --menta:#3DE3B4; --lilas:#5B4E7A;
+  --based:#3DE3B4; --cringe:#FF5FA2; --sangue:#FF3B5C;
+  --f-titulo:"Baloo 2","Arial Rounded MT Bold","Trebuchet MS",sans-serif;
+  --f-texto:"Nunito","Segoe UI",Arial,sans-serif;
+  --contorno:3px solid var(--tinta);
+}
+html,body{background:var(--roxo);color:var(--papel)}
+body{font-family:var(--f-texto);font-weight:700;background:var(--roxo);position:relative;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle at 100% 0%,var(--roxo-2) 0 22%,transparent 22.2%),radial-gradient(circle at 0% 85%,var(--roxo-3) 0 20%,transparent 20.2%)}
+.logo{font-family:var(--f-titulo);font-weight:800;color:var(--papel);-webkit-text-stroke:4px var(--tinta);text-shadow:4px 4px 0 var(--tinta);letter-spacing:0}
+.logo span{color:var(--amarelo)}
+.sub{color:var(--papel);opacity:.85}
+.chip{background:var(--papel);color:var(--tinta);border:var(--contorno);border-radius:12px;box-shadow:3px 3px 0 var(--tinta);font-weight:900;letter-spacing:.04em;padding:5px 12px}
+.chip.n1,.chip.n2,.chip.n3,.chip.n4{background:var(--amarelo);color:var(--tinta);border-color:var(--tinta)}
+.chip.n5{background:var(--sangue);color:var(--papel);border-color:var(--tinta)}
+.rotulo{color:var(--roxo);font-weight:900}
+.nota{color:var(--lilas)}
+.nota b{color:var(--tinta)}
+.painel{background:var(--papel);color:var(--tinta);border:4px solid var(--tinta);border-radius:22px;box-shadow:7px 7px 0 var(--tinta)}
+.chamada{font-family:var(--f-titulo);font-weight:800}
+.btn{background:var(--amarelo);color:var(--tinta);border:var(--contorno);border-radius:14px;box-shadow:4px 4px 0 var(--tinta);font-weight:900}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--tinta)}
+.btn.sec{background:var(--papel);color:var(--tinta);border:var(--contorno)}
+.seg button{background:var(--papel);color:var(--tinta);border:var(--contorno);border-radius:12px;font-weight:900}
+.seg button[aria-pressed="true"]{background:var(--amarelo);border-color:var(--tinta);color:var(--tinta);box-shadow:3px 3px 0 var(--tinta)}
+input[type=text]{background:var(--papel);color:var(--tinta);border:var(--contorno);border-radius:12px;font-weight:800}
+.codigo{color:var(--roxo);font-family:var(--f-titulo);font-weight:800}
+.endereco{color:var(--lilas)}
+.qr{border:var(--contorno)}
+.pessoa{background:var(--papel);color:var(--tinta);border:var(--contorno);font-weight:900}
+.pessoa .x{color:var(--lilas)}
+
+/* item da rodada: cartela branca torta */
+.carta{gap:14px}
+.carta > .chips{justify-content:center}
+.item{font-family:var(--f-titulo);font-weight:800;color:var(--tinta);background:var(--papel);border:4px solid var(--tinta);border-radius:22px;box-shadow:9px 9px 0 var(--tinta);padding:12px 40px 8px;transform:rotate(-1.5deg);max-width:min(26ch,92%)}
+.tipo{background:var(--tinta);color:var(--amarelo);border-radius:10px;font-weight:900;letter-spacing:.12em}
+.tipo.s{background:var(--tinta);color:var(--papel)}
+.relogio{font-family:var(--f-titulo);font-weight:800;color:var(--tinta);background:var(--amarelo);border:4px solid var(--tinta);border-radius:999px;min-width:84px;height:84px;display:inline-grid;place-items:center;box-shadow:5px 5px 0 var(--tinta);padding:0 12px}
+.relogio.fim{background:var(--sangue);color:var(--papel)}
+.placa .relogio[style]{min-width:0;height:auto;padding:6px 14px;font-family:var(--f-texto);font-size:16px!important;box-shadow:3px 3px 0 var(--tinta);border-width:3px}
+.placa .nota{color:var(--papel)}
+
+/* aquário vira duas cartelas coladas */
+.aquario{border:4px solid var(--tinta);border-radius:26px;box-shadow:9px 9px 0 var(--tinta);
+  background:linear-gradient(90deg,#FF8CC0 0%,#FF8CC0 50%,#7DEFCF 50%,#7DEFCF 100%)}
+.aquario::before{border-left:4px dashed var(--tinta);opacity:.35}
+.lado{font-family:var(--f-titulo);font-weight:800;color:var(--papel)!important;-webkit-text-stroke:4px var(--tinta);text-shadow:3px 3px 0 var(--tinta);font-size:clamp(30px,3.4vw,48px)}
+.lado small{-webkit-text-stroke:0;text-shadow:none;color:var(--tinta);font-weight:900}
+.peixe .nm{background:var(--papel);color:var(--tinta);border:var(--contorno);border-radius:10px;font-weight:900}
+.peixe .vidas{color:var(--tinta)}
+.peixe .ok{background:var(--menta);color:var(--tinta);border:var(--contorno);width:28px;height:28px}
+.peixe.mordido .nm{background:var(--rosa);color:var(--tinta)}
+.peixe.boiando .nm{background:#CFC8E6;color:var(--tinta)}
+.dente{background:var(--tinta);color:var(--amarelo);font-family:var(--f-texto);font-weight:900;font-size:15px;border-radius:10px;height:30px;min-width:0;padding:0 9px;transform:rotate(8deg);box-shadow:none}
+
+/* placar e frase */
+.placa .conta{font-family:var(--f-titulo);font-weight:800;-webkit-text-stroke:4px var(--tinta);text-shadow:4px 4px 0 var(--tinta)}
+.placa .conta .c{color:var(--rosa)} .placa .conta .b{color:var(--menta)}
+.placa .frase{color:var(--papel);font-weight:900}
+.placa .frase b{color:var(--amarelo)}
+
+/* INPEC */
+.pesq{border:4px solid var(--tinta);border-radius:20px;box-shadow:7px 7px 0 var(--tinta);background:var(--papel);color:var(--tinta)}
+.selo{background:var(--tinta);color:var(--amarelo);border-radius:8px}
+.trilho{border:2px solid var(--tinta);border-radius:999px;height:28px}
+.trilho .pc{background:var(--rosa)} .trilho .pb{background:var(--menta)}
+.barra-pesq.turma .trilho{outline:none;box-shadow:3px 3px 0 var(--tinta)}
+.manchete .tc{color:#D6206F} .manchete .tb{color:#0E9C76}
+.comunicado{background:var(--tinta);border-radius:12px}
+.comunicado .selo{background:var(--sangue);color:var(--papel)}
+
+/* tubarões */
+.tubarao{color:var(--tinta)}
+.tubarao b{color:var(--roxo)}
+
+/* fim */
+.abas{border-bottom:0;gap:10px}
+.abas button{background:var(--papel);color:var(--tinta);border:var(--contorno);border-radius:14px;font-weight:900;padding:8px 16px}
+.abas button[aria-selected="true"]{background:var(--amarelo);color:var(--tinta);box-shadow:4px 4px 0 var(--tinta);border-bottom:var(--contorno)}
+.palco .rotulo{color:var(--papel)}
+.palco .chamada{color:var(--papel);-webkit-text-stroke:4px var(--tinta);text-shadow:5px 5px 0 var(--tinta)}
+.vencedor{background:var(--papel);color:var(--tinta);border:4px solid var(--tinta);border-radius:26px;box-shadow:9px 9px 0 var(--tinta)}
+.vencedor:nth-child(odd){transform:rotate(-2deg)} .vencedor:nth-child(even){transform:rotate(2deg)}
+.vencedor .n{font-family:var(--f-titulo);font-weight:800}
+.vencedor .vidas-v{color:var(--sangue)}
+.vencedor .d{color:var(--lilas)}
+.cab-sec .rotulo,.cab-sec .nota{color:var(--papel)}
+.conquista{background:var(--papel);color:var(--tinta);border:4px solid var(--tinta);border-radius:22px;box-shadow:6px 6px 0 var(--tinta)}
+.conquista:nth-child(3n+1){transform:rotate(-1.2deg)} .conquista:nth-child(3n+2){transform:rotate(1deg)}
+.medalha{background:var(--fundo);border:3px solid var(--tinta);box-shadow:none}
+.de-item .medalha{border-color:var(--tinta)}
+.conquista .t{color:var(--roxo)} .de-item .t{color:var(--lilas)}
+.conquista .n{font-family:var(--f-titulo);font-weight:800;color:var(--tinta)}
+.conquista .d{color:var(--lilas)}
+.legenda{color:var(--lilas)} .legenda b{color:var(--tinta)}
+.escala-wrap .chamada{color:var(--tinta)}
+
+/* celular */
+.voto{border:4px solid var(--tinta);box-shadow:7px 7px 0 var(--tinta);font-family:var(--f-titulo);font-weight:800;-webkit-text-stroke:4px var(--tinta);color:var(--papel)!important}
+.voto.c{background:var(--rosa)} .voto.b{background:var(--menta)}
+.voto:nth-child(1){transform:rotate(-2deg)} .voto:nth-child(2){transform:rotate(2deg)}
+.voto small{-webkit-text-stroke:0;color:var(--tinta)}
+.voto[aria-pressed="true"]{outline:none;box-shadow:0 0 0 6px var(--amarelo),7px 7px 0 6px var(--tinta)}
+.fone .item{padding:10px 18px 6px;box-shadow:6px 6px 0 var(--tinta)}
+.fone .carta .chip#tempo-fone{background:var(--amarelo)}
+.fone > .nota,.fone p.nota[style]{color:var(--papel)}
+.grande{font-family:var(--f-titulo);font-weight:800}
+.grande.ok{color:#0E9C76} .grande.nao{color:var(--sangue)}
+.alvo{background:var(--papel);color:var(--tinta);border:var(--contorno);box-shadow:3px 3px 0 var(--tinta);font-weight:900}
+.alvo[aria-pressed="true"]{background:var(--rosa);border-color:var(--tinta);color:var(--tinta)}
+.coracoes{color:var(--rosa);-webkit-text-stroke:2px var(--tinta)}
+
+/* aquário sem divisão no meio: degradê de cringe a based, com marcos do Brasil e do cardume */
+.aquario{background:linear-gradient(90deg,#FF7FB8 0%,#FFB0D3 38%,#C9E9F0 50%,#A6F0DA 62%,#6FEBC8 100%)}
+.aquario::before{display:none}
+.marco{position:absolute;top:0;bottom:0;width:0;z-index:1;pointer-events:none}
+.marco::before{content:"";position:absolute;top:0;bottom:0;left:-2px;border-left:4px solid var(--tinta)}
+.marco.cd::before{border-left:4px dashed var(--tinta)}
+.marco span{position:absolute;top:12px;left:0;transform:translateX(-50%);z-index:3;white-space:nowrap;font-weight:900;font-size:14px;padding:3px 10px;border-radius:10px;border:var(--contorno);box-shadow:3px 3px 0 var(--tinta)}
+.marco.br span{background:var(--tinta);color:var(--amarelo)}
+.marco.cd span{background:var(--amarelo);color:var(--tinta)}
+.marco.cd span{top:52px}
+.marco span.esq{transform:translateX(calc(-100% - 6px))}
+.marco span.dir{transform:translateX(6px)}
+@media (prefers-reduced-motion:no-preference){.marco{animation:entra .5s ease-out .6s both}}
+
+/* v4: peixes personalizados */
+.peixe{width:140px;margin-left:-70px;margin-top:-44px}
+.peixe svg{width:112px;height:74px}
+.meu-peixe{width:72px}.meu-peixe svg{width:72px}
+.peixe-grande svg{width:clamp(180px,19vw,260px)}
+.monte{gap:12px}
+.vitrine{display:grid;place-items:center;background:linear-gradient(180deg,#7DEFCF,#A6F0DA);border:var(--contorno);border-radius:18px;padding:10px}
+.vitrine svg{width:min(260px,70vw);height:auto}
+.escolha{display:grid;gap:6px}
+.opcoes{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.opcao{flex:0 0 auto;scroll-snap-align:start;display:grid;justify-items:center;gap:2px;background:var(--papel);color:var(--tinta);border:var(--contorno);border-radius:14px;padding:6px 8px;min-width:88px;font-weight:900;font-size:12.5px}
+.opcao .mini{line-height:0}.opcao .mini svg{width:72px;height:auto}
+.opcao[aria-pressed="true"]{background:var(--amarelo);box-shadow:3px 3px 0 var(--tinta)}
+
+/* contorno das letras por baixo do preenchimento: evita riscos internos na Baloo 2 */
+*{paint-order:stroke fill}
+
+/* v5: fichas dos peixes */
+.ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;background:var(--papel);color:var(--tinta);border:4px solid var(--tinta);border-radius:26px;box-shadow:9px 9px 0 var(--tinta);padding:26px}
+@media (max-width:900px){.ficha{grid-template-columns:minmax(0,1fr)}}
+.ficha-peixe{display:grid;gap:10px;align-content:start}
+.ficha-foto{display:grid;place-items:center;background:linear-gradient(180deg,#8F6BFF,#6B3CF5);border:var(--contorno);border-radius:20px;padding:10px}
+.ficha-foto svg{width:min(320px,80%);height:auto}
+.ficha-nome{margin:0;font-family:var(--f-titulo);font-weight:800;font-size:clamp(36px,4vw,56px);line-height:1}
+.ficha-sub{margin:0;color:var(--lilas);font-weight:800}
+.ficha-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ficha-stats li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:#F1ECFF;border:2px solid var(--tinta);border-radius:12px;padding:8px 12px;font-weight:800;color:var(--lilas)}
+.ficha-stats b{font-family:var(--f-titulo);font-size:26px;color:var(--tinta)}
+.ficha-radar{display:grid;gap:8px;justify-items:center;align-content:start}
+.radar{width:100%;max-width:520px;height:auto}
+.crachas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.cracha{display:grid;justify-items:center;gap:2px;background:var(--papel);color:var(--tinta);border:var(--contorno);border-radius:16px;padding:8px 12px;font-weight:900;min-width:110px}
+.cracha .mini{line-height:0}.cracha .mini svg{width:84px;height:auto}
+.cracha.ativo{background:var(--amarelo);box-shadow:4px 4px 0 var(--tinta);transform:rotate(-2deg)}
+.fone .radar{max-width:100%}
+.fone .ficha-stats{grid-template-columns:minmax(0,1fr)}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+(function(){
+"use strict";
+const MIN_JOG=3, AUTO_SEG=9;
+const NIVEIS={1:"Dia a dia",2:"Constrangimento",3:"Ácido",4:"South Park",5:"Humor negro"};
+const CORES=["#FFB347","#7FD4E8","#C792EA","#FF8FAB","#9EE6A7","#FFD166","#6EC6FF","#F78C6B","#B5EAD7","#E2A0FF","#FFDAC1","#A0E7E5","#FFC6FF","#CAFFBF","#FDFFB6","#BDB2FF"];
+
+/* ---------------- utilidades ---------------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sorte=n=>Math.floor(Math.random()*n);
+const novoId=()=>Math.random().toString(36).slice(2,10);
+const lista=n=>n.length<2?n.join(""):n.slice(0,-1).join(", ")+" e "+n[n.length-1];
+const guardar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const abrir=k=>{try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}};
+const clone=v=>v==null?null:JSON.parse(JSON.stringify(v));
+function novoCodigo(){const L="BCDFGHJKLMNPQRSTVWXZ";let c="";for(let i=0;i<4;i++)c+=L[sorte(L.length)];return c;}
+const ITENS=window.ITENS.map((l,i)=>{const f=l.split("|");return {i,n:+f[0],tipo:f[1],p:+f[2],t:f.slice(3).join("|")};});
+/* ---------- INPEC: o instituto de pesquisa que só existe aqui ----------
+   Cada item tem um % de cringe e um número de entrevistados fixos, e uma metodologia sorteada uma vez (sempre a mesma para o item).
+   A metodologia mexe na margem de erro. Os votos reais das partidas entram na amostra, então a pesquisa se move devagar. */
+const INST={sigla:"INPEC",nome:"Instituto Nacional de Pesquisa e Estatística Comportamental"};
+const METODOS=[
+  {t:"Levantamento nacional com {n} entrevistas presenciais em 27 unidades da federação",u:"dos entrevistados",n2:"entrevistados",pessoa:1,f:1},
+  {t:"Pesquisa telefônica com {n} entrevistados maiores de 16 anos",u:"dos entrevistados",n2:"entrevistados",pessoa:1,f:1.1},
+  {t:"Pesquisa domiciliar com {n} entrevistados em 154 municípios",u:"dos entrevistados",n2:"entrevistados",pessoa:1,f:1},
+  {t:"Painel online com {n} respondentes, ponderado por sexo, idade, renda e região",u:"dos respondentes",n2:"respondentes",pessoa:1,f:1.2},
+  {t:"Monitoramento de {n} tweets publicados entre janeiro e outubro de 2026",u:"dos tweets analisados",n2:"tweets",pessoa:0,f:1.4},
+  {t:"Análise de sentimento de {n} publicações públicas no X e no Threads",u:"das publicações analisadas",n2:"publicações",pessoa:0,f:1.4},
+  {t:"Análise de {n} comentários no TikTok e no Instagram",u:"dos comentários analisados",n2:"comentários",pessoa:0,f:1.5},
+  {t:"Pesquisa telefônica automatizada com {n} ligações completas",u:"dos entrevistados",n2:"entrevistados",pessoa:1,f:1.3}
+];
+function hashItem(i,s){ let x=((i+1)*2654435761+s*97)%4294967296; x=(x^(x>>>13))*1274126177%4294967296; return Math.abs(Math.floor(x)); }
+function amostraBase(i){ return 800+hashItem(i,1)%1800; }
+function pesquisa(i,real){
+  const it=ITENS[i], n0=amostraBase(i), r=real||{c:0,b:0}, m=METODOS[hashItem(i,7)%METODOS.length];
+  const n=n0+(r.c||0)+(r.b||0), c=Math.round(100*(n0*it.p/100+(r.c||0))/n);
+  const margem=Math.round(980*m.f/Math.sqrt(n))/10;
+  const reg="BR-"+String(10000+(n0*37+i*101)%90000).padStart(5,"0")+"/2026";
+  return {c,b:100-c,n,margem,reg,metodo:m.t.replace("{n}",milhar(n)),u:m.u,n2:m.n2,pessoa:m.pessoa};
+}
+const milhar=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+function manchete(pq,k){
+  const lc=pq.c>=50, p=lc?pq.c:pq.b, q=100-p, lado=lc?"cringe":"based", outro=lc?"based":"cringe", cl=lc?"tc":"tb", co=lc?"tb":"tc";
+  if(p<=55) return 'País dividido: <b class="tc">'+pq.c+'% cringe</b> e <b class="tb">'+pq.b+'% based</b>';
+  const M=[
+    '<b>'+p+'%</b> '+pq.u+' classificam isso como <b class="'+cl+'">'+lado+'</b>',
+    pq.pessoa?'Para <b>'+p+'%</b> dos brasileiros, isso é <b class="'+cl+'">'+lado+'</b>':'<b>'+p+'%</b> '+pq.u+' associam isso a <b class="'+cl+'">'+lado+'</b>',
+    'Maioria de <b>'+p+'%</b> aponta <b class="'+cl+'">'+lado+'</b>',
+    'Apenas <b>'+q+'%</b> '+pq.u+' veem isso como <b class="'+co+'">'+outro+'</b>',
+    '<b>'+p+' em cada 100</b> '+pq.n2+': <b class="'+cl+'">'+lado+'</b>'
+  ];
+  return M[k%M.length];
+}
+const COMUNICADOS_RUINS=[
+  "O INPEC informa que o resultado desta sala foi classificado como ponto fora da curva e enviado para auditoria.",
+  "Nota técnica: o instituto vai revisar toda a sua metodologia depois do que este cardume acabou de votar.",
+  "O INPEC esclarece que não se responsabiliza pelas opiniões emitidas nesta sala.",
+  "A diretoria do instituto convocou uma reunião de emergência para discutir este resultado.",
+  "Os pesquisadores pedem formalmente que este grupo não seja incluído na próxima amostra.",
+  "O INPEC lamenta o ocorrido e se solidariza com o Brasil."
+];
+const COMUNICADOS_BONS=[
+  "O INPEC parabeniza este cardume pela representatividade estatística impecável.",
+  "Nota técnica: esta sala poderia substituir a amostra nacional inteira. Economia de R$ 2 milhões."
+];
+function comunicado(pq,tc,tot,k){
+  if(tc==null||tot<3) return null;
+  const d=Math.abs(tc-pq.c);
+  if(d>=55||(pq.c>=80&&tc<=20)||(pq.c<=20&&tc>=80)) return COMUNICADOS_RUINS[k%COMUNICADOS_RUINS.length];
+  if(d<=3&&tot>=4) return COMUNICADOS_BONS[k%COMUNICADOS_BONS.length];
+  return null;
+}
+function barraHTML(rot,c,b,cls){
+  return '<div class="barra-pesq'+(cls?' '+cls:'')+'"><span class="rot">'+rot+'</span><div class="trilho"><i class="pc" style="width:'+c+'%">'+(c>=12?c+'%':'')+'</i><i class="pb" style="width:'+b+'%">'+(b>=12?b+'%':'')+'</i></div></div>';
+}
+
+/* ---------- peixes: espécie + acessórios + expressão ----------
+   vis = {esp, cab, ros}. A cor vem da ordem de entrada. Morto = tom podre, manchas e fedor. */
+const ESPECIES={
+  lambari:{nome:"Lambari",olho:[16,20],boca:[12,31],topo:[30,6]},
+  piranha:{nome:"Piranha",olho:[17,17],boca:[12,31],topo:[32,2]},
+  xareu:{nome:"Xaréu",olho:[15,21],boca:[9,30],topo:[26,9]},
+  pirarucu:{nome:"Pirarucu",olho:[13,24],boca:[7,30],topo:[22,15]},
+  baiacu:{nome:"Baiacu",olho:[24,17],boca:[17,31],topo:[34,2]}
+};
+const CABECAS={nada:"Nada",bone:"Boné",cartola:"Cartola",palha:"Chapéu de palha",laco:"Laço"};
+const ROSTOS={nada:"Nada",escuros:"Óculos escuros",grau:"Óculos de grau",monoculo:"Monóculo",bigode:"Bigode"};
+const T="#1B1035";
+function misturar(a,b,t){ const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); const x=p(a),y=p(b); return "#"+x.map((v,i)=>Math.round(v*(1-t)+y[i]*t).toString(16).padStart(2,"0")).join(""); }
+function corpoEsp(esp,c){
+  const s=' stroke="'+T+'" stroke-width="2.5" stroke-linejoin="round"';
+  switch(esp){
+    case "piranha": return '<path d="M56 26 L76 10 L72 26 L76 42 Z" fill="'+c+'"'+s+'/><path d="M28 6 Q38 -4 48 6" fill="'+c+'"'+s+'/>'+
+      '<ellipse cx="34" cy="26" rx="27" ry="22" fill="'+c+'"/><path d="M12 36 Q34 52 56 34 Q34 44 12 36 Z" fill="#E8505B" opacity=".9"/><ellipse cx="34" cy="26" rx="27" ry="22" fill="none"'+s+'/>'+
+      '<path d="M8 33 l3 4 3 -4 3 4 3 -4" fill="#fff" stroke="'+T+'" stroke-width="1.6" stroke-linejoin="round"/>';
+    case "xareu": return '<path d="M58 25 L80 3 L71 25 L80 47 Z" fill="'+c+'"'+s+'/>'+
+      '<path d="M3 25 Q18 1 44 5 Q60 11 63 25 Q60 39 44 45 Q18 49 3 25 Z" fill="'+c+'"'+s+'/>'+
+      '<path d="M14 20 Q36 12 58 20" stroke="#fff" stroke-width="3" fill="none" opacity=".45"/><path d="M12 28 Q36 24 61 25" stroke="'+T+'" stroke-width="1.6" fill="none" opacity=".55"/>';
+    case "pirarucu": return '<path d="M70 27 L86 15 L83 27 L86 39 Z" fill="#D9473F"'+s+'/><path d="M40 15 Q58 9 70 21" fill="'+c+'"'+s+'/>'+
+      '<ellipse cx="38" cy="27" rx="34" ry="13" fill="'+c+'"/><path d="M50 15 Q70 18 72 27 Q70 36 50 39 Q56 27 50 15 Z" fill="#D9473F" opacity=".75"/><ellipse cx="38" cy="27" rx="34" ry="13" fill="none"'+s+'/>'+
+      '<g fill="'+T+'" opacity=".25"><circle cx="30" cy="24" r="1.6"/><circle cx="38" cy="29" r="1.6"/><circle cx="46" cy="23" r="1.6"/><circle cx="54" cy="29" r="1.6"/></g>';
+    case "baiacu": return '<path d="M55 25 L70 14 L68 25 L70 36 Z" fill="'+c+'"'+s+'/>'+
+      '<g stroke="'+T+'" stroke-width="2.2" stroke-linecap="round"><path d="M36 3 V-3"/><path d="M50 8 l4 -5"/><path d="M22 8 l-4 -5"/><path d="M57 25 h6"/><path d="M50 42 l4 5"/><path d="M36 47 v6"/><path d="M22 42 l-4 5"/><path d="M14 22 h-6"/></g>'+
+      '<circle cx="36" cy="25" r="22" fill="'+c+'"'+s+'/><path d="M20 34 Q36 44 52 34" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>';
+    default: return '<path d="M58 25 L78 8 L74 25 L78 42 Z" fill="'+c+'"'+s+'/><path d="M28 8 Q36 0 44 8" fill="'+c+'"'+s+'/><ellipse cx="34" cy="25" rx="30" ry="19" fill="'+c+'"'+s+'/>';
+  }
+}
+function olhoBoca(humor,e,b){
+  const [ex,ey]=e, [bx,by]=b; let o="", m="", x="";
+  if(humor==="morto"){ o='<circle cx="'+ex+'" cy="'+ey+'" r="5.5" fill="#fff"/><path d="M'+(ex-3)+' '+(ey-3)+'l6 6M'+(ex+3)+' '+(ey-3)+'l-6 6" stroke="'+T+'" stroke-width="2"/>'; m='<path d="M'+(bx-5)+' '+by+' q2 -2 4 0 t4 0" stroke="'+T+'" stroke-width="2" fill="none"/>'; }
+  else if(humor==="panico"){ o='<circle cx="'+ex+'" cy="'+(ey-1)+'" r="7" fill="#fff"/><circle cx="'+ex+'" cy="'+(ey-1)+'" r="1.8" fill="'+T+'"/><path d="M'+(ex-6)+' '+(ey-11)+' L'+(ex+5)+' '+(ey-9)+'" stroke="'+T+'" stroke-width="2" stroke-linecap="round"/>';
+    m='<ellipse cx="'+bx+'" cy="'+by+'" rx="3" ry="3.6" fill="'+T+'"/>'; x='<path d="M'+(ex+14)+' '+(ey-17)+' q-3 5 0 7 q3 -2 0 -7z" fill="#7FD4E8" stroke="'+T+'" stroke-width="1.2"/>'; }
+  else if(humor==="preocupado"){ o='<circle cx="'+ex+'" cy="'+ey+'" r="5.5" fill="#fff"/><circle cx="'+(ex+.5)+'" cy="'+(ey-1.5)+'" r="2.6" fill="'+T+'"/><path d="M'+(ex-5)+' '+(ey-8)+' L'+(ex+4)+' '+(ey-6)+'" stroke="'+T+'" stroke-width="2" stroke-linecap="round"/>';
+    m='<path d="M'+(bx-4)+' '+by+' L'+(bx+4)+' '+by+'" stroke="'+T+'" stroke-width="2" stroke-linecap="round"/>'; }
+  else { o='<circle cx="'+ex+'" cy="'+ey+'" r="5.5" fill="#fff"/><circle cx="'+(ex-1)+'" cy="'+ey+'" r="2.6" fill="'+T+'"/>';
+    m='<path d="M'+(bx-5)+' '+(by-2)+' Q'+bx+' '+(by+4)+' '+(bx+5)+' '+(by-2)+'" stroke="'+T+'" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="'+(ex+7)+'" cy="'+(by-2)+'" r="2.6" fill="#FF8FAB" opacity=".55"/>'; }
+  return o+m+x;
+}
+function cabecaSVG(k,t){
+  const [x,y]=t, g=d=>'<g transform="translate('+x+' '+y+')">'+d+'</g>', s=' stroke="'+T+'" stroke-width="2" stroke-linejoin="round"';
+  switch(k){
+    case "bone": return g('<path d="M-12 1 Q0 -16 12 1 Z" fill="#E63946"'+s+'/><path d="M-11 1 L-26 3 Q-20 -2 -11 -2 Z" fill="#E63946"'+s+'/><circle cx="0" cy="-12" r="2" fill="'+T+'"/>');
+    case "cartola": return g('<rect x="-9" y="-22" width="18" height="21" fill="'+T+'"/><rect x="-9" y="-9" width="18" height="4" fill="#E63946"/><rect x="-15" y="-3" width="30" height="5" rx="2" fill="'+T+'"/>');
+    case "palha": return g('<ellipse cx="0" cy="0" rx="18" ry="4.5" fill="#F2C14E"'+s+'/><path d="M-9 0 Q-9 -13 0 -13 Q9 -13 9 0 Z" fill="#F2C14E"'+s+'/><path d="M-9 -3 H9" stroke="#E63946" stroke-width="3"/>');
+    case "laco": return g('<path d="M0 -3 L-11 -11 L-11 5 Z M0 -3 L11 -11 L11 5 Z" fill="#FF5FA2"'+s+'/><circle cx="0" cy="-3" r="3.5" fill="#FF5FA2"'+s+'/>');
+  }
+  return "";
+}
+function rostoSVG(k,e,b){
+  const [ex,ey]=e, [bx,by]=b, s=' stroke="'+T+'" stroke-width="2.2"';
+  switch(k){
+    case "escuros": return '<rect x="'+(ex-9)+'" y="'+(ey-6)+'" width="18" height="11" rx="4" fill="'+T+'"/><path d="M'+(ex+9)+' '+(ey-2)+' L'+(ex+22)+' '+(ey-4)+'"'+s+'/><path d="M'+(ex-5)+' '+(ey-3)+' l4 0" stroke="#fff" stroke-width="2" opacity=".7"/>';
+    case "grau": return '<circle cx="'+ex+'" cy="'+ey+'" r="8" fill="#fff" fill-opacity=".15"'+s+'/><path d="M'+(ex+8)+' '+(ey-1)+' L'+(ex+22)+' '+(ey-4)+'"'+s+'/>';
+    case "monoculo": return '<circle cx="'+ex+'" cy="'+ey+'" r="8" fill="none" stroke="#E0A800" stroke-width="2.5"/><path d="M'+(ex+2)+' '+(ey+8)+' q4 10 12 12" stroke="#E0A800" stroke-width="1.5" fill="none"/>';
+    case "bigode": return '<path d="M'+(bx-9)+' '+(by-3)+' q4 -6 9 -1 q5 -5 9 1 q-4 5 -9 1 q-5 4 -9 -1z" fill="#4A2F1B" stroke="'+T+'" stroke-width="1.2"/>';
+  }
+  return "";
+}
+
+/* mordidas: 1ª tira um pedaço da cauda, 2ª das costas, 3ª da barriga (modo de 5 vidas) */
+const MORDIDAS={
+  lambari:{cauda:[[76,10,6],[80,16,6],[74,15,4.5]],costas:[[46,6,7],[53,10,6],[40,8,5.5]],barriga:[[30,44,6.5],[37,44,5.5],[24,42,5]],
+    sil:'<ellipse cx="34" cy="25" rx="30" ry="19"/><path d="M58 25 L78 8 L74 25 L78 42 Z"/><path d="M28 8 Q36 0 44 8 Z"/>'},
+  piranha:{cauda:[[74,12,6],[78,18,6],[72,17,4.5]],costas:[[46,6,7.5],[54,10,6],[39,6,6]],barriga:[[28,47,6.5],[36,48,5.5],[22,45,5]],
+    sil:'<ellipse cx="34" cy="26" rx="27" ry="22"/><path d="M56 26 L76 10 L72 26 L76 42 Z"/><path d="M28 6 Q38 -4 48 6 Z"/>'},
+  xareu:{cauda:[[78,6,6],[82,12,6],[76,11,4.5]],costas:[[44,6,7],[52,9,6],[38,5,6]],barriga:[[30,46,6.5],[38,45,5.5],[24,44,5]],
+    sil:'<path d="M3 25 Q18 1 44 5 Q60 11 63 25 Q60 39 44 45 Q18 49 3 25 Z"/><path d="M58 25 L80 3 L71 25 L80 47 Z"/>'},
+  pirarucu:{cauda:[[84,17,6],[87,23,5],[82,22,4.5]],costas:[[48,15,6.5],[55,17,5.5],[42,15,5.5]],barriga:[[30,39,6],[37,40,5],[24,38,4.5]],
+    sil:'<ellipse cx="38" cy="27" rx="34" ry="13"/><path d="M70 27 L86 15 L83 27 L86 39 Z"/><path d="M40 15 Q58 9 70 21 Z"/>'},
+  baiacu:{cauda:[[68,16,5.5],[71,21,5],[66,20,4]],costas:[[50,9,7],[56,15,6],[44,6,6]],barriga:[[30,46,6.5],[38,47,5.5],[23,43,5]],
+    sil:'<circle cx="36" cy="25" r="22"/><path d="M55 25 L70 14 L68 25 L70 36 Z"/>'}
+};
+let PEIXE_ID=0;
+function mordidas(esp,dano){
+  const M=MORDIDAS[esp]||MORDIDAS.lambari, L=[];
+  if(dano>=1) L.push(...M.cauda); if(dano>=2) L.push(...M.costas); if(dano>=3) L.push(...M.barriga);
+  return L;
+}
+function humorDe(v,max){ return v<=0?"morto":v>=max?"feliz":v===1?"panico":"preocupado"; }
+function peixeSVG(cor,humor,vis,dano){
+  humor=humor||"feliz"; vis=vis||{};
+  const esp=ESPECIES[vis.esp]?vis.esp:"lambari", E=ESPECIES[esp], morto=humor==="morto";
+  const c=morto?misturar(cor,"#7A8B4F",.62):cor;
+  const L=mordidas(esp,dano||0);
+  let svg;
+  if(L.length){
+    const id="pm"+(++PEIXE_ID), circ=(extra)=>L.map(([x,y,r])=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'"'+extra+'/>').join("");
+    svg='<defs><mask id="'+id+'m" maskUnits="userSpaceOnUse" x="-30" y="-30" width="130" height="90"><rect x="-30" y="-30" width="130" height="90" fill="#fff"/>'+circ(' fill="#000"')+'</mask>'+
+      '<clipPath id="'+id+'c">'+(MORDIDAS[esp]||MORDIDAS.lambari).sil+'</clipPath></defs>'+
+      '<g mask="url(#'+id+'m)">'+corpoEsp(esp,c)+'<g clip-path="url(#'+id+'c)">'+circ(' fill="none" stroke="#1B1035" stroke-width="4.5"')+'</g></g>';
+  } else svg=corpoEsp(esp,c);
+  if(morto) svg+='<g fill="#5E6B33" opacity=".55"><circle cx="40" cy="20" r="3"/><circle cx="48" cy="29" r="2.2"/><circle cx="31" cy="31" r="2.6"/></g>';
+  svg+=olhoBoca(humor==="vencedor"?"feliz":humor,E.olho,E.boca);
+  svg+=rostoSVG(vis.ros,E.olho,E.boca);
+  if(humor==="vencedor") svg+='<g transform="translate('+E.topo[0]+' '+E.topo[1]+')"><path d="M-12 0 L-9 -12 L-4 -5 L0 -14 L4 -5 L9 -12 L12 0 Z" fill="#FFD166" stroke="#C98A00" stroke-width="1.5"/></g>';
+  else svg+=cabecaSVG(vis.cab,E.topo);
+  if(morto) svg+='<g stroke="#7A8B4F" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M30 -4 q4 -4 0 -8 q-4 -4 0 -8"/><path d="M42 -2 q4 -4 0 -8 q-4 -4 0 -8"/></g>';
+  return '<svg viewBox="-28 -24 116 76" aria-hidden="true" class="peixe-svg h-'+humor+' e-'+esp+'">'+svg+'</svg>';
+}
+
+const barbatana='<svg viewBox="0 0 34 20" aria-hidden="true"><path d="M2 18 Q14 16 18 2 Q22 12 32 18 Z" fill="currentColor"/><path d="M0 19 H34" stroke="currentColor" stroke-width="1.5" opacity=".5"/></svg>';
+const coracoes=(v,max)=>"♥".repeat(Math.max(0,v))+'<span style="opacity:.25">'+"♥".repeat(Math.max(0,max-v))+'</span>';
+
+/* ---------------- rede ---------------- */
+const CFG=window.FIREBASE_CONFIG||{};
+const temFirebase=!!(CFG.databaseURL&&window.firebase&&firebase.database);
+function redeFirebase(){
+  firebase.initializeApp(CFG); const db=firebase.database();
+  const r={tipo:"firebase",conectado:false,
+    ouvir(p,cb){const ref=db.ref(p),f=s=>cb(s.val());ref.on("value",f);return()=>ref.off("value",f);},
+    set(p,v){return db.ref(p).set(v);},update(p,o){return db.ref(p).update(o);},remove(p){return db.ref(p).remove();}};
+  db.ref(".info/connected").on("value",s=>{r.conectado=!!s.val();});
+  return r;
+}
+function redeLocal(){
+  const KEY="cardume-rede-local",ouv=[];let bc=null;try{bc=new BroadcastChannel("cardume");}catch(e){}
+  const ler=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){return {};}};
+  const pegar=(db,p)=>p.split("/").reduce((o,k)=>o&&o[k]!==undefined?o[k]:null,db);
+  const por=(db,p,v)=>{const ks=p.split("/");let o=db;for(let i=0;i<ks.length-1;i++){if(typeof o[ks[i]]!=="object"||o[ks[i]]===null)o[ks[i]]={};o=o[ks[i]];}if(v===null)delete o[ks[ks.length-1]];else o[ks[ks.length-1]]=clone(v);};
+  const avisar=()=>{const db=ler();ouv.slice().forEach(l=>l.cb(clone(pegar(db,l.p))));};
+  const gravar=db=>{try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}avisar();if(bc)bc.postMessage(1);};
+  if(bc)bc.onmessage=avisar; window.addEventListener("storage",e=>{if(e.key===KEY)avisar();});
+  return {tipo:"local",conectado:true,
+    ouvir(p,cb){const l={p,cb};ouv.push(l);setTimeout(()=>cb(clone(pegar(ler(),p))),0);return()=>{const i=ouv.indexOf(l);if(i>=0)ouv.splice(i,1);};},
+    set(p,v){const db=ler();por(db,p,v);gravar(db);},update(p,o){const db=ler();for(const k in o)por(db,p+"/"+k,o[k]);gravar(db);},remove(p){const db=ler();por(db,p,null);gravar(db);}};
+}
+let rede; try{rede=temFirebase?redeFirebase():redeLocal();}catch(e){rede=redeLocal();}
+
+const params=new URLSearchParams(location.search);
+const SALA_FONE=(params.get("sala")||"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,4);
+const EH_FONE=SALA_FONE.length===4;
+const base=s=>"salas/cd-"+s;
+const logoHTML='<div><h1 class="logo">Cardume<span>!</span></h1><p class="sub">Based ou Cringe · fique com o cardume</p></div>';
+
+/* =====================================================================
+   TV
+   ===================================================================== */
+const CHAVE="cardume-host-v1";
+let h=null, remoto={}, desligar=null, relogio=null;
+function hostNovo(){ return {fase:"config",sala:novoCodigo(),vidas:5,tempo:12,usados:[],jog:{},r:null,hist:[],vencedores:[]}; }
+let realPesq={};
+rede.ouvir("salas/cd-pesquisa",v=>{realPesq=v||{};});
+const salvar=()=>guardar(CHAVE,h);
+function inscritos(){ const j=remoto.jogadores||{}; return Object.keys(j).map(id=>({id,nome:j[id].nome||"Sem nome",entrou:j[id].entrou||0,vis:j[id].vis||{}})).sort((a,b)=>a.entrou-b.entrou); }
+const nomeDe=id=>(h.jog[id]&&h.jog[id].nome)||((remoto.jogadores||{})[id]||{}).nome||"Alguém";
+const vivos=()=>Object.keys(h.jog).filter(id=>h.jog[id].vidas>0);
+const tubaroes=()=>Object.keys(h.jog).filter(id=>h.jog[id].vidas<=0);
+const urlFone=()=>location.origin+location.pathname+"?sala="+h.sala;
+function ligarSala(){ if(desligar) desligar(); remoto={}; desligar=rede.ouvir(base(h.sala),v=>{remoto=v||{};processar();desenhar();}); publicar(); }
+
+/* escalada pelas vidas perdidas: o humor negro sempre cai na reta final, qualquer que seja a duração */
+function nivelDa(n){
+  if(n<=2) return 1;
+  const alvo=Math.max(1,h.alvoPerdas||1), prog=(h.perdidas||0)/alvo;
+  let nv=Math.min(5,1+Math.floor(prog*5));
+  if(vivos().length<=3) nv=Math.max(nv,4);
+  return Math.max(nv,h.nivelMax||1);
+}
+function sortearItem(nv){
+  const querGosto=Math.random()<.4;
+  let pool=ITENS.filter(x=>x.n===nv&&h.usados.indexOf(x.i)<0);
+  if(!pool.length){ h.usados=h.usados.filter(i=>ITENS[i].n!==nv); pool=ITENS.filter(x=>x.n===nv); }
+  const pref=pool.filter(x=>x.tipo===(querGosto?"g":"s")); const L=pref.length?pref:pool;
+  const it=L[sorte(L.length)]; h.usados.push(it.i); return it;
+}
+function comecar(){
+  const js=inscritos(); if(js.length<MIN_JOG) return;
+  ["votos","apostas","cmd"].forEach(k=>rede.remove(base(h.sala)+"/"+k));
+  h.jog={}; js.forEach((p,i)=>h.jog[p.id]={nome:p.nome,vis:p.vis||{},vidas:h.vidas,cor:CORES[i%CORES.length],fome:0,morreu:0,solo:0,ordem:i,niv:{1:{v:0,m:0,b:0},2:{v:0,m:0,b:0},3:{v:0,m:0,b:0},4:{v:0,m:0,b:0},5:{v:0,m:0,b:0}},comBR:0,votos:0,maj:0,minr:0,seq:0,seqMax:0,apostas:0,maria:0});
+  h.r=null; h.hist=[]; h.vencedores=[]; h.perdidas=0; h.nivelMax=1; h.alvoPerdas=Math.max(1,(js.length-1)*h.vidas); h.fichaSel=null; h.sorteadas=sortearConquistas(); h.fimAba="vencedores"; h.fase="jogo"; novaRodada();
+}
+function novaRodada(){
+  const n=(h.r?h.r.n:0)+1, nv=nivelDa(n), it=sortearItem(nv);
+  h.r={n,nv,item:{t:it.t,tipo:it.tipo,i:it.i},etapa:"votando",vivos:vivos(),votos:{},tempos:{},apostas:{},k:sorte(1000),inicio:Date.now(),fimEm:Date.now()+h.tempo*1000,res:null,auto:null};
+  salvar(); publicar(); desenhar(); armar();
+}
+/* ---------- som: tique-taque nos últimos 3 segundos ---------- */
+let audioCtx=null, ultimoTique=null;
+function liberarAudio(){ try{ if(!audioCtx){ const A=window.AudioContext||window.webkitAudioContext; if(A) audioCtx=new A(); } if(audioCtx&&audioCtx.state==="suspended") audioCtx.resume(); }catch(e){} }
+function somTique(agudo){
+  if(!audioCtx) return;
+  try{ const t=audioCtx.currentTime, o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type="square"; o.frequency.value=agudo?1250:820;
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.22,t+0.005); g.gain.exponentialRampToValueAtTime(0.0001,t+0.07);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+0.08); }catch(e){}
+}
+function armar(){
+  clearInterval(relogio);
+  relogio=setInterval(()=>{
+    const r=h.r; if(!r||h.fase!=="jogo"){clearInterval(relogio);return;}
+    if(r.etapa==="votando"&&Date.now()>=r.fimEm){ resolver(); return; }
+    if(r.etapa==="votando"){ const falta=Math.ceil((r.fimEm-Date.now())/1000), chave=r.n+":"+falta;
+      if(falta>=1&&falta<=3&&ultimoTique!==chave){ ultimoTique=chave; somTique(falta%2===1); } }
+    if(r.etapa==="resultado"&&r.auto&&Date.now()>=r.auto){ avancar(); return; }
+    const el=$("#relogio"); if(el){ const alvo=r.etapa==="votando"?r.fimEm:r.auto; if(alvo){const s=Math.max(0,Math.ceil((alvo-Date.now())/1000)); el.textContent=r.etapa==="votando"?s:"Próxima em "+s; el.classList.toggle("fim",r.etapa==="votando"&&s<=3);} }
+  },200);
+}
+function processar(){
+  if(!h||h.fase!=="jogo"||!h.r) return;
+  const r=h.r, n=r.n;
+  if(r.etapa!=="votando") return;
+  const V=(remoto.votos&&remoto.votos[n])||{}, A=(remoto.apostas&&remoto.apostas[n])||{}; let mudou=false;
+  Object.keys(V).forEach(id=>{ if(r.vivos.indexOf(id)>=0&&!r.votos[id]&&(V[id]==="b"||V[id]==="c")){ r.votos[id]=V[id]; r.tempos[id]=Date.now()-(r.inicio||0); mudou=true; } });
+  Object.keys(A).forEach(id=>{ if(h.jog[id]&&r.vivos.indexOf(id)<0&&!r.apostas[id]&&r.vivos.indexOf(A[id])>=0){ r.apostas[id]=A[id]; mudou=true; } });
+  if(mudou){ salvar(); if(r.vivos.every(id=>r.votos[id])) resolver(); else { publicar(); desenhar(); } }
+}
+function resolver(){
+  const r=h.r; if(r.etapa!=="votando") return;
+  const b=r.vivos.filter(id=>r.votos[id]==="b"), c=r.vivos.filter(id=>r.votos[id]==="c"), sem=r.vivos.filter(id=>!r.votos[id]);
+  let lado=null, minoria=[];
+  if(b.length>c.length){ lado="b"; minoria=c; } else if(c.length>b.length){ lado="c"; minoria=b; }
+  const perdem=minoria.concat(sem), mortos=[];
+  perdem.forEach(id=>{ const j=h.jog[id]; j.vidas--; if(minoria.length===1&&minoria[0]===id) j.solo++; if(j.vidas<=0){ j.morreu=r.n; mortos.push(id); } });
+  Object.keys(r.apostas).forEach(t=>{ h.jog[t].apostas++; if(perdem.indexOf(r.apostas[t])>=0) h.jog[t].fome++; });
+  /* estatísticas para as conquistas */
+  const maioria=lado==="b"?b:lado==="c"?c:[];
+  maioria.forEach(id=>h.jog[id].maj++); minoria.forEach(id=>h.jog[id].minr++);
+  h.perdidas=(h.perdidas||0)+perdem.length; h.nivelMax=Math.max(h.nivelMax||1,r.nv);
+  b.concat(c).forEach(id=>{ const N=h.jog[id].niv&&h.jog[id].niv[r.nv]; if(!N) return; N.v++; if(r.votos[id]==="b") N.b++; if(maioria.indexOf(id)>=0||!lado) N.m++; });
+  r.vivos.forEach(id=>{ const j=h.jog[id]; if(perdem.indexOf(id)>=0) j.seq=0; else { j.seq++; j.seqMax=Math.max(j.seqMax,j.seq); } });
+  const ordemVoto=b.concat(c).sort((x,y)=>(r.tempos[x]||0)-(r.tempos[y]||0)), metade=Math.ceil(ordemVoto.length/2);
+  ordemVoto.slice(metade).forEach(id=>{ if(maioria.indexOf(id)>=0) h.jog[id].maria++; });
+  const pq=pesquisa(r.item.i,realPesq[r.item.i]), ladoBR=pq.c>=50?"c":"b";
+  b.concat(c).forEach(id=>{ const j=h.jog[id]; j.votos++; if(r.votos[id]===ladoBR) j.comBR++; });
+  const tot=b.length+c.length, tc=tot?Math.round(100*c.length/tot):null;
+  const at=realPesq[r.item.i]||{c:0,b:0};
+  if(tot) rede.set("salas/cd-pesquisa/"+r.item.i,{c:(at.c||0)+c.length,b:(at.b||0)+b.length});
+  r.pq=pq; r.tc=tc; r.com=comunicado(pq,tc,tot,r.k);
+  r.res={b,c,sem,lado,minoria,mortos,perdem};
+  r.etapa="resultado"; r.auto=Date.now()+AUTO_SEG*1000;
+  h.hist.push({t:r.item.t,nv:r.nv,b:b.length,c:c.length,minoria:minoria.slice(),pc:pq.c,tc});
+  const v=vivos();
+  if(v.length<=2){ h.vencedores=v.length?v:mortos; r.auto=Date.now()+5000; r.final=true; }
+  salvar(); publicar(); desenhar();
+}
+function avancar(){
+  const r=h.r; if(!r||r.etapa!=="resultado") return;
+  if(r.final){ h.fase="fim"; clearInterval(relogio); salvar(); publicar(); desenhar(); return; }
+  ["votos","apostas"].forEach(k=>rede.remove(base(h.sala)+"/"+k+"/"+r.n));
+  novaRodada();
+}
+function publicar(){
+  const est={fase:h.fase,vidasMax:h.vidas,atualizado:Date.now()};
+  const js={}; Object.keys(h.jog).forEach(id=>{const j=h.jog[id];js[id]={nome:j.nome,vidas:j.vidas,cor:j.cor,fome:j.fome,vis:j.vis||{}};}); est.jog=js;
+  const r=h.r;
+  if(r&&h.fase==="jogo"){
+    est.n=r.n; est.nv=r.nv; est.item=r.item; est.etapa=r.etapa; est.fimEm=r.fimEm; est.vivos=r.vivos;
+    est.feitos=Object.keys(r.votos);
+    if(r.etapa==="resultado"){ est.res={lado:r.res.lado,b:r.res.b.length,c:r.res.c.length,perdem:r.res.perdem,mortos:r.res.mortos}; est.final=!!r.final; est.votos=r.votos; est.apostas=r.apostas; est.pq={c:r.pq.c,n:r.pq.n}; }
+  }
+  if(h.fase==="fim"){ est.vencedores=h.vencedores; est.fichas=fichas(); }
+  rede.update(base(h.sala),{estado:est});
+}
+
+/* ---------- posições do cardume ---------- */
+function posicoes(ids,zona){
+  /* zona: "meio" | "c" | "b" | "topo" → devolve {id:[x%,y%]} */
+  const out={}, n=ids.length; if(!n) return out;
+  const larg=zona==="meio"?36:zona==="topo"?24:40, x0=zona==="meio"?32:zona==="c"?5:zona==="b"?55:38;
+  const y0=zona==="topo"?10:36, alt=zona==="topo"?14:56;
+  const cols=zona==="topo"?Math.min(6,n):Math.max(1,Math.min(4,Math.ceil(Math.sqrt(n*1.6)))), lin=Math.ceil(n/cols);
+  ids.forEach((id,i)=>{ const cx=i%cols, ly=Math.floor(i/cols);
+    const jit=((h.jog[id].ordem*37)%10-5)*.6;
+    out[id]=[x0+larg*(cx+.5)/cols+jit*.3, y0+alt*(ly+.5)/Math.max(lin,1)+jit]; });
+  return out;
+}
+function aquarioHTML(){
+  const r=h.r, todos=r.vivos.slice();
+  let pos={};
+  if(r.etapa==="votando") pos=posicoes(todos,"meio");
+  else { Object.assign(pos,posicoes(r.res.c,"c"),posicoes(r.res.b,"b"),posicoes(r.res.sem,"topo")); }
+  const peixes=todos.map(id=>{
+    const j=h.jog[id], p=pos[id]||[50,50];
+    let cls="peixe", extra="";
+    if(r.etapa==="votando"){ if(r.votos[id]) extra='<span class="ok">✓</span>'; }
+    else{ if(r.res.c.indexOf(id)>=0) cls+=" esq"; if(r.res.perdem.indexOf(id)>=0){ cls+=r.res.sem.indexOf(id)>=0?" boiando":" mordido"; extra='<span class="dente">'+(r.res.mortos.indexOf(id)>=0?'✕':'−1')+'</span>'; } }
+    return '<div class="'+cls+'" data-id="'+esc(id)+'" style="left:'+p[0]+'%;top:'+p[1]+'%">'+extra+'<span class="corpo">'+peixeSVG(j.cor,humorDe(j.vidas,h.vidas),j.vis,h.vidas-j.vidas)+'</span>'+'<span class="nm">'+esc(j.nome)+'</span><span class="vidas">'+coracoes(j.vidas,h.vidas)+'</span></div>';
+  }).join("");
+  const cont=r.etapa==="resultado";
+  /* marcos no eixo: 0% based na borda esquerda, 100% based na direita */
+  let marcos="";
+  if(cont&&r.pq){
+    const xBR=r.pq.b, xCD=r.tc==null?null:100-r.tc;
+    /* rótulo do lado de dentro da linha: o que está mais à esquerda abre para a esquerda */
+    const lado=(x,outro)=>x<18?"dir":x>82?"esq":(outro!=null&&Math.abs(x-outro)<16?(x<=outro?"esq":"dir"):"meio");
+    marcos='<div class="marco br" style="left:'+Math.min(98,Math.max(2,xBR))+'%"><span class="'+lado(xBR,xCD)+'">Brasil · '+xBR+'% based</span></div>'+
+      (xCD!=null?'<div class="marco cd" style="left:'+Math.min(98,Math.max(2,xCD))+'%"><span class="'+lado(xCD,xBR)+'">Cardume · '+xCD+'% based</span></div>':'');
+  }
+  return '<div class="aquario'+(cont?' com-marcos':'')+'" id="aquario">'+marcos+'<span class="lado c">Cringe'+(cont?'<small>'+r.res.c.length+' peixe'+(r.res.c.length===1?'':'s')+'</small>':'')+'</span><span class="lado b">Based'+(cont?'<small>'+r.res.b.length+' peixe'+(r.res.b.length===1?'':'s')+'</small>':'')+'</span>'+peixes+'</div>';
+}
+function tubaroesHTML(){
+  const t=tubaroes(); if(!t.length) return "";
+  return '<div class="painel"><p class="rotulo">Tubarões ('+t.length+') · apostam em quem leva a próxima mordida</p><div class="tubaroes">'+
+    t.map(id=>'<span class="tubarao">'+barbatana+esc(h.jog[id].nome)+' <b>'+h.jog[id].fome+'</b>'+(h.r&&h.r.etapa==="votando"&&h.r.apostas[id]?' ✓':'')+'</span>').join("")+'</div></div>';
+}
+function fraseResultado(){
+  const r=h.r, x=r.res, nm=ids=>lista(ids.map(id=>"<b>"+esc(nomeDe(id))+"</b>"));
+  let f;
+  if(!x.lado&&x.b.length) f="O cardume rachou no meio. Ninguém leva mordida"+(x.sem.length?", só quem ficou boiando: "+nm(x.sem)+".":".");
+  else if(!x.b.length&&!x.c.length) f="Ninguém votou. O mar inteiro ficou boiando.";
+  else if(!x.minoria.length) f="Cardume perfeito: todo mundo achou "+(x.lado==="b"?"based":"cringe")+"."+(x.sem.length?" Menos "+nm(x.sem)+", que ficou boiando.":"");
+  else if(x.minoria.length===1) f=nm(x.minoria)+" ficou sozinho no "+(x.lado==="b"?"cringe":"based")+" e levou a mordida."+(x.sem.length?" "+nm(x.sem)+" ficou boiando e também perdeu vida.":"");
+  else f=nm(x.minoria)+" nadaram contra o cardume e levaram a mordida."+(x.sem.length?" "+nm(x.sem)+" ficou boiando.":"");
+  if(x.mortos.length) f+=" "+nm(x.mortos)+(x.mortos.length>1?" viraram tubarões.":" virou tubarão.");
+  return f;
+}
+
+
+/* ---------- pesquisa na TV ---------- */
+function pesquisaHTML(){
+  const r=h.r, pq=r.pq; if(!pq) return "";
+  let veredito;
+  if(r.tc==null) veredito="O cardume não votou. O "+INST.sigla+" segue sozinho.";
+  else { const d=r.tc-pq.c;
+    if(Math.abs(d)<=pq.margem*2) veredito="Empate técnico: dentro da margem de erro, este cardume pensa igual ao Brasil.";
+    else if(d>0) veredito="Este cardume é <b>"+d+" pontos mais cringe</b> que o Brasil.";
+    else veredito="Este cardume é <b>"+(-d)+" pontos mais based</b> que o Brasil."; }
+  return '<div class="pesq"><p class="cab-pesq"><span class="selo">'+INST.sigla+'</span> Levantamento nacional</p>'+
+    '<p class="manchete">'+manchete(pq,r.k)+'</p>'+
+    barraHTML("Brasil",pq.c,pq.b)+(r.tc!=null?barraHTML("Este cardume",r.tc,100-r.tc,"turma"):'')+
+    '<p class="ver">'+veredito+'</p>'+
+    (r.com?'<div class="comunicado"><span class="selo">Comunicado oficial</span><p>'+esc(r.com)+'</p></div>':'')+
+    '<p class="rodape-pesq">'+esc(pq.metodo)+'. Margem de erro de '+pq.margem.toFixed(1).replace(".",",")+' pontos. Registro '+pq.reg+'.</p></div>';
+}
+/* ---------- gráfico do fim: escala Cringe-Based da noite ---------- */
+function escalaHTML(){
+  const H=h.hist.filter(x=>x.tc!=null); if(H.length<3) return "";
+  const W=580, A=420, m=66, px=v=>m+(W-m-20)*v/100, py=v=>A-m-(A-m-20)*v/100;
+  const pts=H.map((x,i)=>({i:i+1,x:100-x.pc,y:100-x.tc,t:x.t}));
+  const desvio=Math.round(H.reduce((s,x)=>s+Math.abs(x.tc-x.pc),0)/H.length);
+  const acima=H.filter(x=>x.tc<x.pc).length, abaixo=H.filter(x=>x.tc>x.pc).length;
+  let svg='<svg viewBox="0 0 '+W+' '+A+'" class="escala" role="img" aria-label="Gráfico: % based segundo o Brasil contra % based segundo o cardume">';
+  svg+='<rect x="'+m+'" y="20" width="'+(W-m-20)+'" height="'+(A-m-20)+'" fill="#F4F1FF" stroke="#1B1035" stroke-width="2"/>';
+  [25,50,75].forEach(v=>{svg+='<line x1="'+px(v)+'" y1="20" x2="'+px(v)+'" y2="'+(A-m)+'" stroke="rgba(27,16,53,.12)"/><line x1="'+m+'" y1="'+py(v)+'" x2="'+(W-20)+'" y2="'+py(v)+'" stroke="rgba(27,16,53,.12)"/>';});
+  [0,50,100].forEach(v=>{svg+='<text x="'+px(v)+'" y="'+(A-m+20)+'" fill="#5B4E7A" font-size="13" text-anchor="middle">'+v+'%</text><text x="'+(m-8)+'" y="'+(py(v)+4)+'" fill="#5B4E7A" font-size="13" text-anchor="end">'+v+'%</text>';});
+  svg+='<line x1="'+px(0)+'" y1="'+py(0)+'" x2="'+px(100)+'" y2="'+py(100)+'" stroke="#E0A800" stroke-width="4"/>';
+  svg+='<text x="'+(px(6))+'" y="'+(py(88))+'" fill="#0E9C76" font-size="14" font-weight="800">mais based que o Brasil</text>';
+  svg+='<text x="'+(px(94))+'" y="'+(py(10))+'" fill="#D6206F" font-size="14" font-weight="800" text-anchor="end">mais cringe que o Brasil</text>';
+  svg+='<text x="'+((m+W-20)/2)+'" y="'+(A-8)+'" fill="#1B1035" font-size="14" font-weight="800" text-anchor="middle">Brasil ('+INST.sigla+'): % based →</text>';
+  svg+='<text x="16" y="'+((20+A-m)/2)+'" fill="#1B1035" font-size="14" font-weight="800" text-anchor="middle" transform="rotate(-90 16 '+((20+A-m)/2)+')">Cardume: % based →</text>';
+  pts.forEach(p=>{svg+='<g><circle cx="'+px(p.x)+'" cy="'+py(p.y)+'" r="13" fill="'+(p.y>p.x?'#3DE3B4':p.y<p.x?'#FF5FA2':'#FFFFFF')+'" stroke="#1B1035" stroke-width="2"/><text x="'+px(p.x)+'" y="'+(py(p.y)+4.5)+'" fill="#1B1035" font-size="12" font-weight="900" text-anchor="middle">'+p.i+'</text><title>'+esc(p.i+'. '+p.t)+'</title></g>';});
+  svg+='</svg>';
+  return '<section class="painel escala-wrap"><div><p class="rotulo">Escala Cringe-Based da noite</p><h3 class="chamada" style="font-size:clamp(26px,3vw,38px)">Desvio médio do Brasil: '+desvio+' pontos</h3>'+
+    '<p class="nota">A linha amarela é o Brasil segundo o '+INST.sigla+'. Acima dela, o cardume foi mais based; abaixo, mais cringe. Foram <b>'+acima+'</b> itens acima e <b>'+abaixo+'</b> abaixo.</p>'+
+    '<ol class="legenda">'+pts.map(p=>'<li><b>'+p.i+'</b> '+esc(p.t)+'</li>').join("")+'</ol></div><div class="grafico">'+svg+'</div></section>';
+}
+/* ---------- telas da TV ---------- */
+function telaConfig(){
+  const js=inscritos(), pode=js.length>=MIN_JOG;
+  return '<section class="lobby"><div class="painel"><p class="rotulo">Entrem pelo celular</p><div class="entrada"><div class="qr" id="qr"></div>'+
+    '<div style="display:grid;gap:8px"><span class="codigo">'+esc(h.sala)+'</span><p class="endereco">'+esc(urlFone())+'</p>'+
+    '<p class="nota">'+(rede.tipo==="local"?'Modo de teste: sem Firebase, só funciona com abas neste navegador.':'Leia o QR Code ou abra o endereço e digite o código.')+'</p></div></div>'+
+    '<p class="rotulo">No cardume ('+js.length+')</p>'+
+    (js.length?'<div class="pessoas">'+js.map((p,i)=>'<span class="pessoa"><span style="display:inline-block;width:52px;line-height:0">'+peixeSVG(CORES[i%CORES.length],"feliz",p.vis)+'</span>'+esc(p.nome)+'<button class="x" data-a="expulsar" data-id="'+esc(p.id)+'" aria-label="Tirar '+esc(p.nome)+'">✕</button></span>').join("")+'</div>':'<p class="nota">Nenhum peixe ainda. Precisa de pelo menos '+MIN_JOG+'.</p>')+'</div>'+
+    '<div class="painel"><p class="rotulo">Vidas</p><div class="seg">'+[3,5,7].map(v=>'<button data-a="vidas" data-v="'+v+'" aria-pressed="'+(h.vidas===v)+'">'+v+'</button>').join("")+'</div>'+
+    '<p class="rotulo">Tempo para votar</p><div class="seg">'+[8,12,15].map(v=>'<button data-a="tempo" data-v="'+v+'" aria-pressed="'+(h.tempo===v)+'">'+v+' s</button>').join("")+'</div>'+
+    '<p class="rotulo">Como funciona</p><ul class="nota" style="display:grid;gap:6px">'+
+    '<li>A TV mostra uma situação ou uma coisa. Cada um vota <b>Cringe</b> ou <b>Based</b> no celular.</li>'+
+    '<li>Quem fica no lado menor leva uma mordida e perde uma vida. Empate não morde ninguém. Quem não vota a tempo fica boiando e também perde.</li>'+
+    '<li>Sem vidas, você vira <b>tubarão</b> e aposta em quem leva a próxima mordida.</li>'+
+    '<li>O nível sobe conforme as vidas vão acabando, do dia a dia ao humor negro. Quando sobram 2, eles vencem juntos.</li></ul>'+
+    '<button class="btn largo" data-a="comecar"'+(pode?'':' disabled')+'>'+(pode?'Soltar o cardume':'Esperando '+(MIN_JOG-js.length)+' peixe'+(MIN_JOG-js.length>1?'s':''))+'</button></div></section>';
+}
+function telaJogo(){
+  const r=h.r;
+  const cab='<div class="carta"><div class="chips"><span class="chip">Rodada '+r.n+'</span><span class="chip n'+r.nv+'">Nível '+r.nv+' · '+NIVEIS[r.nv]+'</span><span class="chip">'+vivos().length+' vivos</span></div>'+
+    '<span class="tipo '+r.item.tipo+'">'+(r.item.tipo==="g"?'Gosto':'Situação')+'</span><h2 class="item">'+esc(r.item.t)+'</h2></div>';
+  let baixo;
+  if(r.etapa==="votando"){
+    baixo='<div class="placa"><span class="relogio" id="relogio">'+Math.max(0,Math.ceil((r.fimEm-Date.now())/1000))+'</span><p class="nota">'+Object.keys(r.votos).length+' de '+r.vivos.length+' votaram</p>'+
+      '<button class="btn mini sec" data-a="encerrar-voto">Encerrar a votação</button></div>';
+  }else{
+    baixo='<div class="resultado"><div class="placa"><p class="conta"><span class="c">'+r.res.c.length+' cringe</span> × <span class="b">'+r.res.b.length+' based</span></p><p class="frase">'+fraseResultado()+'</p>'+
+      '<div class="acoes"><button class="btn" data-a="proxima">'+(r.final?'Ver os vencedores':'Próxima')+'</button>'+(r.auto?'<button class="btn sec mini" data-a="pausar">Pausar</button>':'')+'<span class="relogio" id="relogio" style="font-size:18px"></span></div></div>'+pesquisaHTML()+'</div>';
+  }
+  return '<div class="jogo'+(r.etapa==="resultado"?' em-resultado':'')+'">'+cab+aquarioHTML()+baixo+tubaroesHTML()+'</div>';
+}
+/* ---------- conquistas ilustradas ----------
+   Fixas: faminto, solitario, cidadao, curva, polemico, consenso.
+   A cada partida sorteiam-se 4 das 8 sugeridas pela turma. npc, alien e profeta trocam o nome de uma fixa
+   (mesma medida, outro título); as outras cinco entram como conquistas novas. */
+const SUGERIDAS=["npc","alien","profeta","maria","impopular","sobrevivente","fiscal","impossivel"];
+const ICONES={
+  faminto:'<path d="M10 44 Q26 40 32 14 Q38 34 54 44 Z" fill="#8AA1B1"/><path d="M18 44 l4 -6 4 6 4 -6 4 6 4 -6 4 6" stroke="#04192B" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M6 48 H58" stroke="#7FD4E8" stroke-width="3" stroke-linecap="round"/>',
+  profeta:'<circle cx="32" cy="28" r="17" fill="#C792EA" opacity=".9"/><circle cx="26" cy="22" r="5" fill="#fff" opacity=".5"/><path d="M22 34 Q30 28 34 18 Q36 28 44 34 Z" fill="#04192B" opacity=".55"/><path d="M18 50 H46 L42 44 H22 Z" fill="#FFD166"/>',
+  solitario:'<g fill="#7FD4E8"><ellipse cx="44" cy="20" rx="7" ry="4.5"/><ellipse cx="50" cy="31" rx="7" ry="4.5"/><ellipse cx="42" cy="42" rx="7" ry="4.5"/></g><ellipse cx="16" cy="32" rx="10" ry="6.5" fill="#FF8FAB"/><path d="M25 32 l6 -5 v10 z" fill="#FF8FAB"/><circle cx="12" cy="30" r="1.8" fill="#04192B"/>',
+  cidadao:'<ellipse cx="30" cy="28" rx="20" ry="13" fill="#9EE6A7"/><path d="M48 28 l10 -9 v18 z" fill="#9EE6A7"/><circle cx="20" cy="24" r="3" fill="#04192B"/><path d="M28 39 l4 4 4 -4 -2 14 h-4 z" fill="#3B6FD9"/><path d="M14 31 Q19 35 24 31" stroke="#04192B" stroke-width="2" fill="none"/>',
+  npc:'<ellipse cx="30" cy="36" rx="20" ry="13" fill="#B7C3CC"/><path d="M48 36 l10 -9 v18 z" fill="#B7C3CC"/><circle cx="20" cy="33" r="2.6" fill="#04192B"/><path d="M15 40 H25" stroke="#04192B" stroke-width="2"/><rect x="27" y="4" width="8" height="13" rx="2" fill="#FFD166"/><rect x="27" y="19" width="8" height="5" rx="2" fill="#FFD166"/>',
+  curva:'<path d="M6 48 C18 48 20 14 30 14 C40 14 42 48 54 48" stroke="#7FD4E8" stroke-width="3" fill="none"/><path d="M6 48 H58" stroke="#E8F6F3" stroke-width="2" opacity=".5"/><ellipse cx="54" cy="16" rx="6" ry="4" fill="#FF8FAB"/><path d="M59 16 l4 -3 v6 z" fill="#FF8FAB"/>',
+  alien:'<ellipse cx="32" cy="26" rx="24" ry="8" fill="#9EE6A7"/><path d="M20 24 Q32 4 44 24 Z" fill="#7FD4E8" opacity=".8"/><circle cx="20" cy="27" r="2" fill="#04192B"/><circle cx="32" cy="29" r="2" fill="#04192B"/><circle cx="44" cy="27" r="2" fill="#04192B"/><path d="M24 34 L18 54 H46 L40 34 Z" fill="#FFD166" opacity=".45"/>',
+  polemico:'<path d="M32 8 A24 24 0 0 0 32 56 Z" fill="#FF6B8B"/><path d="M32 8 A24 24 0 0 1 32 56 Z" fill="#B8F03C"/><path d="M35 10 L27 30 H36 L29 54" stroke="#04192B" stroke-width="3.5" fill="none" stroke-linejoin="round"/>',
+  consenso:'<g fill="#B8F03C"><ellipse cx="20" cy="18" rx="8" ry="5"/><ellipse cx="40" cy="18" rx="8" ry="5"/><ellipse cx="20" cy="34" rx="8" ry="5"/><ellipse cx="40" cy="34" rx="8" ry="5"/><ellipse cx="30" cy="50" rx="8" ry="5"/></g><g fill="#B8F03C"><path d="M27 18 l5 -4 v8z"/><path d="M47 18 l5 -4 v8z"/><path d="M27 34 l5 -4 v8z"/><path d="M47 34 l5 -4 v8z"/><path d="M37 50 l5 -4 v8z"/></g>',
+  maria:'<g fill="#C792EA"><ellipse cx="14" cy="32" rx="7" ry="4.5"/><ellipse cx="30" cy="32" rx="7" ry="4.5"/><ellipse cx="46" cy="32" rx="7" ry="4.5"/></g><path d="M8 18 H54 l-6 -5 M54 18 l-6 5" stroke="#E8F6F3" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="46" cy="48" rx="5" ry="3.2" fill="#FF8FAB"/><path d="M38 48 h-6" stroke="#FF8FAB" stroke-width="2" stroke-dasharray="2 3"/>',
+  impopular:'<g fill="#7FD4E8" opacity=".75"><ellipse cx="20" cy="16" rx="7" ry="4.5"/><ellipse cx="20" cy="30" rx="7" ry="4.5"/><ellipse cx="20" cy="44" rx="7" ry="4.5"/><path d="M27 16 l5 -4 v8z"/><path d="M27 30 l5 -4 v8z"/><path d="M27 44 l5 -4 v8z"/></g><ellipse cx="46" cy="30" rx="9" ry="6" fill="#FF6B8B"/><path d="M37 30 l-6 -5 v10 z" fill="#FF6B8B"/><circle cx="50" cy="28" r="1.8" fill="#04192B"/>',
+  sobrevivente:'<path d="M32 6 L52 14 V30 C52 44 42 52 32 58 C22 52 12 44 12 30 V14 Z" fill="#3B6FD9"/><path d="M32 44 C22 36 20 30 24 26 C27 23 31 25 32 28 C33 25 37 23 40 26 C44 30 42 36 32 44 Z" fill="#FF6B8B"/>',
+  fiscal:'<circle cx="26" cy="26" r="15" fill="none" stroke="#FFD166" stroke-width="5"/><path d="M37 37 L54 54" stroke="#FFD166" stroke-width="7" stroke-linecap="round"/><text x="26" y="33" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="20" fill="#FF6B8B">C</text>',
+  impossivel:'<path d="M8 50 H58" stroke="#E8F6F3" stroke-width="2" opacity=".5"/><path d="M8 44 L20 40 L30 42 L38 34 L44 6" stroke="#FF6B8B" stroke-width="3.5" fill="none" stroke-linejoin="round"/><path d="M44 6 l-6 3 M44 6 l2 6" stroke="#FF6B8B" stroke-width="3" stroke-linecap="round"/><text x="52" y="30" font-family="Lilita One, sans-serif" font-size="22" fill="#FFD166">!</text>'
+};
+const FUNDOS={faminto:"#7FD4E8",profeta:"#C792EA",solitario:"#FF8CC0",cidadao:"#7DEFCF",npc:"#CFC8E6",curva:"#8FB7FF",alien:"#7DEFCF",polemico:"#FFE14D",consenso:"#B8F07C",maria:"#E2B5FF",impopular:"#FF9EB0",sobrevivente:"#8FB7FF",fiscal:"#FFE14D",impossivel:"#FF9EB0"};
+function medalha(k){ return '<svg viewBox="0 0 64 64" class="icone" aria-hidden="true">'+ICONES[k]+'</svg>'; }
+function sortearConquistas(){ const a=SUGERIDAS.slice(); for(let i=a.length-1;i>0;i--){const j=sorte(i+1);[a[i],a[j]]=[a[j],a[i]];} return a.slice(0,4); }
+function conquistas(){
+  const J=h.jog, ids=Object.keys(J), S=h.sorteadas||[], tem=k=>S.indexOf(k)>=0, nm=id=>J[id].nome;
+  const melhor=(lista,f)=>{ let b=null,v=-Infinity; lista.forEach(id=>{const x=f(id); if(x>v){v=x;b=id;}}); return b==null?null:{id:b,v}; };
+  const out=[];
+  /* tubarão */
+  const tub=ids.filter(id=>J[id].vidas<=0&&J[id].apostas>0);
+  const fa=melhor(tub,id=>J[id].fome*100+Math.round(100*J[id].fome/J[id].apostas));
+  if(fa&&J[fa.id].fome>0) out.push(tem("profeta")
+    ?{k:"profeta",t:"Profeta do Caos",n:nm(fa.id),d:J[fa.id].fome+" de "+J[fa.id].apostas+" previsões certas como tubarão"}
+    :{k:"faminto",t:"Tubarão mais faminto",n:nm(fa.id),d:J[fa.id].fome+" aposta"+(J[fa.id].fome>1?"s certeiras":" certeira")});
+  const so=melhor(ids,id=>J[id].solo); if(so&&so.v>0) out.push({k:"solitario",t:"Peixe mais solitário",n:nm(so.id),d:so.v+" vez"+(so.v>1?"es":"")+" sozinho contra o cardume"});
+  const br=ids.filter(id=>J[id].votos>=3);
+  if(br.length>=2){
+    const pc=id=>J[id].comBR/J[id].votos, top=melhor(br,pc), low=melhor(br,id=>-pc(id));
+    out.push(tem("npc")?{k:"npc",t:"NPC da Noite",n:nm(top.id),d:"Pensou igual ao Brasil em "+Math.round(100*pc(top.id))+"% das vezes"}
+                       :{k:"cidadao",t:"Cidadão médio",n:nm(top.id),d:"Votou com o Brasil em "+Math.round(100*pc(top.id))+"% das vezes"});
+    if(low.id!==top.id) out.push(tem("alien")?{k:"alien",t:"Alienígena Social",n:nm(low.id),d:"O mais distante da média nacional: só "+Math.round(100*pc(low.id))+"% de concordância"}
+                       :{k:"curva",t:"Fora da curva",n:nm(low.id),d:"Concordou com o Brasil só "+Math.round(100*pc(low.id))+"% das vezes"});
+  }
+  if(tem("maria")){ const m=melhor(ids,id=>J[id].maria); if(m&&m.v>0) out.push({k:"maria",t:"Maria Vai com as Outras",n:nm(m.id),d:"Votou entre os últimos e caiu na maioria "+m.v+" vez"+(m.v>1?"es":"")}); }
+  if(tem("impopular")){ const m=melhor(ids,id=>J[id].minr); if(m&&m.v>0) out.push({k:"impopular",t:"Opinião Impopular",n:nm(m.id),d:m.v+" voto"+(m.v>1?"s":"")+" no lado que perdeu"}); }
+  if(tem("sobrevivente")){ const m=melhor(ids,id=>J[id].seqMax); if(m&&m.v>0) out.push({k:"sobrevivente",t:"Sobrevivente Nato",n:nm(m.id),d:m.v+" rodadas seguidas sem perder vida"}); }
+  if(tem("fiscal")){ const m=melhor(ids,id=>J[id].maj); if(m&&m.v>0) out.push({k:"fiscal",t:"Fiscal do Cringe",n:nm(m.id),d:m.v+" vezes do lado vencedor"}); }
+  const H=h.hist;
+  const pol=H.filter(x=>x.b+x.c>=3).sort((a,b)=>Math.abs(a.b-a.c)-Math.abs(b.b-b.c))[0];
+  if(pol) out.push({k:"polemico",t:"Item mais polêmico",n:pol.t,d:pol.c+" cringe × "+pol.b+" based",item:1});
+  const una=H.filter(x=>!x.minoria.length&&x.b+x.c>=3).slice(-1)[0];
+  if(una) out.push({k:"consenso",t:"Consenso da noite",n:una.t,d:"Todo mundo achou "+(una.b?"based":"cringe"),item:1});
+  if(tem("impossivel")){ const x=H.filter(x=>x.tc!=null).sort((a,b)=>Math.abs(b.tc-b.pc)-Math.abs(a.tc-a.pc))[0];
+    if(x) out.push({k:"impossivel",t:"Estatisticamente Impossível",n:x.t,d:"O Brasil disse "+x.pc+"% cringe; o cardume, "+x.tc+"%",item:1}); }
+  return out;
+}
+function conquistasHTML(){
+  const L=conquistas(); if(!L.length) return "";
+  return '<section class="bloco-fim"><div class="cab-sec"><p class="rotulo">Conquistas da noite</p><p class="nota">'+L.length+' conquistas nesta partida. Algumas mudam a cada jogo.</p></div><div class="conquistas">'+
+    L.map((c,i)=>'<article class="conquista'+(c.item?' de-item':'')+'" style="--fundo:'+FUNDOS[c.k]+';--i:'+i+'"><div class="medalha">'+medalha(c.k)+'</div><div class="txt"><span class="t">'+esc(c.t)+'</span><span class="n">'+esc(c.n)+'</span><span class="d">'+esc(c.d)+'</span></div></article>').join("")+'</div></section>';
+}
+
+
+/* ---------- fichas dos peixes: radar 0–7 por nível ---------- */
+const EIXOS=["Dia a dia","Constrangimento","Ácido","South Park","Humor negro"];
+function fichas(){
+  const out={}, ids=Object.keys(h.jog);
+  ids.forEach(id=>{ const j=h.jog[id], N=j.niv||{}; const pts=[1,2,3,4,5].map(k=>Math.min(7,(N[k]&&N[k].m)||0));
+    const tv=[1,2,3,4,5].reduce((s,k)=>s+((N[k]&&N[k].v)||0),0), tb=[1,2,3,4,5].reduce((s,k)=>s+((N[k]&&N[k].b)||0),0);
+    out[id]={pts,votos:tv,based:tv?Math.round(100*tb/tv):0,maj:j.votos?Math.round(100*j.maj/j.votos):0,br:j.votos?Math.round(100*j.comBR/j.votos):0,vivo:j.vidas>0,morreu:j.morreu||0,
+      total:[1,2,3,4,5].map(k=>(N[k]&&N[k].v)||0)}; });
+  const media=[0,1,2,3,4].map(i=>ids.length?ids.reduce((s,id)=>s+out[id].pts[i],0)/ids.length:0);
+  return {porId:out,media};
+}
+function radarSVG(pts,media,cor){
+  const C=170, R=120, ang=i=>-Math.PI/2+i*2*Math.PI/5, pt=(i,v)=>[C+Math.cos(ang(i))*R*v/7, C+Math.sin(ang(i))*R*v/7];
+  const poli=vals=>vals.map((v,i)=>pt(i,v).map(n=>n.toFixed(1)).join(",")).join(" ");
+  let g='';
+  for(let k=7;k>=1;k--) g+='<polygon points="'+poli([k,k,k,k,k])+'" fill="'+(k%2?'#2A1D52':'#33245F')+'" stroke="#4B3A86" stroke-width="1"/>';
+  for(let i=0;i<5;i++){ const [x,y]=pt(i,7); g+='<line x1="'+C+'" y1="'+C+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#4B3A86" stroke-width="1"/>'; }
+  g+='<polygon points="'+poli([7,7,7,7,7])+'" fill="none" stroke="#1B1035" stroke-width="5" stroke-linejoin="round"/>';
+  if(media) g+='<polygon points="'+poli(media)+'" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-dasharray="6 5" opacity=".8"/>';
+  g+='<polygon points="'+poli(pts)+'" fill="'+cor+'" fill-opacity=".75" stroke="'+cor+'" stroke-width="3" stroke-linejoin="round"/>';
+  pts.forEach((v,i)=>{ const [x,y]=pt(i,v); g+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="6" fill="#FFFDF5" stroke="#1B1035" stroke-width="2"/>'; });
+  const rot=EIXOS.map((t,i)=>{ let [x,y]=pt(i,8.1); const an=i===0?"middle":(i<3?"start":"end"); if(i===0) y-=26; else if(i<3) x+=6; else x-=6; if(i===2||i===3) y+=8;
+    return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+an+'" font-family="Nunito, Arial, sans-serif" fill="#1B1035"><tspan font-weight="800" font-size="20">'+t+'</tspan><tspan x="'+x.toFixed(1)+'" dy="30" font-family="\'Baloo 2\', Nunito, sans-serif" font-weight="800" font-size="32">'+pts[i]+'</tspan></text>'; }).join("");
+  return '<svg viewBox="-140 -25 650 395" class="radar" role="img" aria-label="Radar de rodadas com a maioria por nível: '+EIXOS.map((t,i)=>t+' '+pts[i]).join(", ")+'">'+g+rot+'</svg>';
+}
+function fichasHTML(){
+  const F=fichas(), ids=Object.keys(h.jog).sort((a,b)=>h.jog[a].ordem-h.jog[b].ordem);
+  const sel=ids.indexOf(h.fichaSel)>=0?h.fichaSel:ids[0], j=h.jog[sel], f=F.porId[sel];
+  const dano=h.vidas-Math.max(0,j.vidas);
+  return '<section class="ficha"><div class="ficha-peixe"><div class="ficha-foto">'+peixeSVG(j.cor,j.vidas>0?(h.vencedores.indexOf(sel)>=0?"vencedor":"feliz"):"morto",j.vis,dano)+'</div>'+
+    '<h3 class="ficha-nome">'+esc(j.nome)+'</h3><p class="ficha-sub">'+esc((ESPECIES[(j.vis||{}).esp]||ESPECIES.lambari).nome)+(h.vencedores.indexOf(sel)>=0?' · sobrevivente':j.vidas<=0?' · virou tubarão na rodada '+f.morreu:'')+'</p>'+
+    '<ul class="ficha-stats"><li><span>Com o cardume</span><b>'+f.maj+'%</b></li><li><span>Com o Brasil</span><b>'+f.br+'%</b></li><li><span>Votos dados</span><b>'+f.votos+'</b></li><li><span>Apostas certeiras</span><b>'+(j.fome||0)+'</b></li></ul></div>'+
+    '<div class="ficha-radar"><p class="rotulo">Rodadas com a maioria, por nível (0 a 7)</p>'+radarSVG(f.pts,F.media,j.cor)+'<p class="nota">A linha tracejada é a média do cardume. Eixo vazio: o peixe não chegou vivo àquele nível ou não votou com a maioria lá.</p></div></section>'+
+    '<div class="crachas">'+ids.map(id=>'<button class="cracha'+(id===sel?' ativo':'')+'" data-a="ficha" data-id="'+esc(id)+'" aria-pressed="'+(id===sel)+'"><span class="mini">'+peixeSVG(h.jog[id].cor,h.jog[id].vidas>0?"feliz":"morto",h.jog[id].vis,h.vidas-Math.max(0,h.jog[id].vidas))+'</span><span>'+esc(h.jog[id].nome)+'</span></button>').join("")+'</div>';
+}
+function telaFim(){
+  const V=h.vencedores, J=h.jog, ids=Object.keys(J), rod=h.hist.length, nvMax=Math.max(1,...h.hist.map(x=>x.nv)), tubs=ids.filter(id=>J[id].vidas<=0).length;
+  const acoes='<div class="acoes" style="justify-content:center"><button class="btn" data-a="revanche">Revanche</button><button class="btn sec" data-a="voltar">Voltar aos ajustes</button></div>';
+  const aba=h.fimAba||"vencedores", tab=(v,t)=>'<button role="tab" data-a="aba" data-v="'+v+'" aria-selected="'+(aba===v)+'">'+t+'</button>';
+  const abas='<div class="abas" role="tablist">'+tab("vencedores","Vencedores")+tab("fichas","Fichas dos peixes")+tab("stats","Estatísticas da noite")+'</div>';
+  if(aba==="stats") return abas+conquistasHTML()+escalaHTML()+acoes;
+  if(aba==="fichas") return abas+fichasHTML()+acoes;
+  return abas+'<section class="palco">'+
+    '<p class="rotulo">'+rod+' rodadas · até o nível '+nvMax+' · '+tubs+(tubs===1?' virou tubarão':' viraram tubarão')+'</p>'+
+    '<h2 class="chamada">'+(V.length>1?'Sobreviveram juntos':'O último peixe')+'</h2>'+
+    '<div class="podio">'+V.map(id=>'<div class="vencedor"><div class="peixe-grande">'+peixeSVG(J[id].cor,"vencedor",J[id].vis,h.vidas-Math.max(0,J[id].vidas))+'</div><span class="n">'+esc(J[id].nome)+'</span><span class="vidas-v">'+(J[id].vidas>0?coracoes(J[id].vidas,h.vidas):'afundou na última')+'</span><span class="d">'+J[id].maj+' vezes com a maioria · maior sequência: '+J[id].seqMax+'</span></div>').join("")+'</div>'+
+    '<button class="btn" data-a="aba" data-v="stats">Ver as estatísticas da noite →</button></section>'+acoes;
+}
+function desenhar(){
+  if(EH_FONE){desenharFone();return;}
+  const app=$("#app"); app.className="app";
+  let corpo=h.fase==="config"?telaConfig():h.fase==="fim"?telaFim():telaJogo();
+  /* preserva os peixes para a transição nadar até o lado */
+  const antes={}; document.querySelectorAll(".peixe").forEach(p=>antes[p.dataset.id]=[p.style.left,p.style.top]);
+  app.innerHTML='<header class="topo">'+logoHTML+'<div class="chips">'+(h.fase!=="config"?'<span class="chip">Sala '+esc(h.sala)+'</span>':'')+'</div></header>'+corpo;
+  const novos=document.querySelectorAll(".peixe");
+  if(Object.keys(antes).length){ const alvo=[]; novos.forEach(p=>{const a=antes[p.dataset.id]; if(a){alvo.push([p,p.style.left,p.style.top]); p.style.transition="none"; p.style.left=a[0]; p.style.top=a[1];}});
+    if(alvo.length){ void document.body.offsetHeight; alvo.forEach(([p,l,t])=>{p.style.transition="";p.style.left=l;p.style.top=t;}); } }
+  const qr=$("#qr"); if(qr&&window.QRCode){try{new QRCode(qr,{text:urlFone(),width:180,height:180,correctLevel:QRCode.CorrectLevel.M});}catch(e){}} else if(qr) qr.innerHTML='<b style="font-size:28px">'+esc(h.sala)+'</b>';
+}
+function agirTV(a,d){
+  switch(a){
+    case "vidas": h.vidas=+d.v; break;
+    case "tempo": h.tempo=+d.v; break;
+    case "expulsar": rede.remove(base(h.sala)+"/jogadores/"+d.id); return;
+    case "comecar": case "revanche": comecar(); return;
+    case "encerrar-voto": resolver(); return;
+    case "proxima": avancar(); return;
+    case "pausar": if(h.r) h.r.auto=null; break;
+    case "voltar": h.fase="config"; h.r=null; break;
+    case "aba": h.fimAba=d.v; break;
+    case "ficha": h.fichaSel=d.id; break;
+    default: return;
+  }
+  salvar(); publicar(); desenhar();
+}
+
+/* =====================================================================
+   CELULAR
+   ===================================================================== */
+const CHAVE_FONE="cardume-fone-"+SALA_FONE;
+let eu=abrir(CHAVE_FONE)||{id:null,nome:""}, sala=null, tique=null, vibrouEm=null;
+const enviar=(c,v)=>rede.set(base(SALA_FONE)+"/"+c,v);
+function desenharFone(){
+  const app=$("#app"); app.className="app fone";
+  const foco=document.activeElement&&document.activeElement.id==="meu-nome", val=foco?document.activeElement.value:null;
+  const s=sala, est=s&&s.estado; let corpo;
+  if(s===null) corpo='<p class="nota">Procurando a sala '+esc(SALA_FONE)+'…</p>';
+  else if(!est) corpo='<section class="painel"><h2 class="chamada">Sala '+esc(SALA_FONE)+' não encontrada</h2><p class="nota">Confira o código na TV.</p></section>';
+  else if(!eu.id||!(s.jogadores&&s.jogadores[eu.id])) corpo='<section class="painel"><p class="rotulo">Sala '+esc(SALA_FONE)+'</p><h2 class="chamada">'+(eu.id?'Você saiu. Volta?':'Seu nome de peixe')+'</h2><form class="linha-form" id="form-entrar"><input type="text" id="meu-nome" maxlength="16" value="'+esc(eu.nome)+'" placeholder="Seu nome" aria-label="Seu nome" autocomplete="off" required><button class="btn" type="submit">Entrar</button></form></section>';
+  else if(est.fase==="config") corpo=foneLobby(s);
+  else if(est.fase==="fim") corpo=foneFim(est);
+  else corpo=foneJogo(est,s);
+  app.innerHTML='<header class="topo">'+logoHTML.replace(/<p class="sub">.*?<\/p>/,'')+(est&&est.fase==="jogo"&&est.jog&&est.jog[eu.id]?'<span class="meu-peixe">'+peixeSVG(est.jog[eu.id].cor,humorDe(est.jog[eu.id].vidas,est.vidasMax),est.jog[eu.id].vis,est.vidasMax-Math.max(0,est.jog[eu.id].vidas))+'</span><span class="coracoes">'+(est.jog[eu.id].vidas>0?coracoes(est.jog[eu.id].vidas,est.vidasMax):barbatana.replace('<svg','<svg style="width:34px;height:20px;color:var(--tubarao)"'))+'</span>':'')+'</header>'+corpo;
+  if(foco){const el=$("#meu-nome");if(el){el.focus();el.value=val;}}
+  if(est&&est.fase==="jogo"&&est.etapa==="resultado"&&est.res&&(est.res.perdem||[]).indexOf(eu.id)>=0&&vibrouEm!==est.n){
+    vibrouEm=est.n; try{ if(navigator.vibrate) navigator.vibrate((est.res.mortos||[]).indexOf(eu.id)>=0?[400,120,400,120,600]:[220,90,220]); }catch(e){}
+  }
+  clearInterval(tique);
+  if(est&&est.fase==="jogo"&&est.etapa==="votando") tique=setInterval(()=>{const t=$("#tempo-fone");if(t)t.textContent=Math.max(0,Math.ceil((est.fimEm-Date.now())/1000))+" s";},300);
+}
+
+/* ---------- celular: monte o seu peixe ---------- */
+function foneLobby(s){
+  const J=s.jogadores||{}, ordem=Object.keys(J).sort((a,b)=>(J[a].entrou||0)-(J[b].entrou||0)), i=Math.max(0,ordem.indexOf(eu.id));
+  const cor=CORES[i%CORES.length], vis=(J[eu.id]&&J[eu.id].vis)||{};
+  const linha=(k,rot,ops)=>'<div class="escolha"><p class="rotulo">'+rot+'</p><div class="opcoes">'+Object.keys(ops).map(v=>{
+      const atual=(vis[k]||(k==="esp"?"lambari":"nada"))===v, prev=Object.assign({},vis); prev[k]=v;
+      return '<button class="opcao" data-a="vis" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+atual+'"><span class="mini">'+peixeSVG(cor,"feliz",prev)+'</span><span>'+esc(k==="esp"?ops[v].nome:ops[v])+'</span></button>';}).join("")+'</div></div>';
+  return '<section class="painel monte"><p class="rotulo">Você está no cardume</p><div class="vitrine">'+peixeSVG(cor,"feliz",vis)+'</div><h2 class="chamada" style="text-align:center">'+esc(eu.nome)+'</h2>'+
+    '<button class="btn sec mini" data-a="vis-sortear" style="justify-self:center">Sortear um visual</button>'+
+    linha("esp","Espécie",ESPECIES)+linha("cab","Na cabeça",CABECAS)+linha("ros","No rosto",ROSTOS)+
+    '<p class="nota">A cor é definida pela ordem de entrada. Dá para trocar até a TV soltar o cardume.</p></section>';
+}
+function foneJogo(est,s){
+  const n=est.n, me=est.jog&&est.jog[eu.id], vivo=(est.vivos||[]).indexOf(eu.id)>=0, nomes=est.jog||{};
+  const meu=s.votos&&s.votos[n]&&s.votos[n][eu.id], aposta=s.apostas&&s.apostas[n]&&s.apostas[n][eu.id];
+  const cab='<div class="carta"><div class="status" style="width:100%"><span class="chip n'+est.nv+'">'+NIVEIS[est.nv]+'</span>'+(est.etapa==="votando"?'<span class="chip" id="tempo-fone">'+Math.max(0,Math.ceil((est.fimEm-Date.now())/1000))+' s</span>':'')+'</div><span class="tipo '+est.item.tipo+'">'+(est.item.tipo==="g"?'Gosto':'Situação')+'</span><h2 class="item">'+esc(est.item.t)+'</h2></div>';
+  if(!me) return '<section class="painel"><p class="nota">Você entrou depois do começo. Espere a revanche.</p></section>';
+  if(est.etapa==="votando"){
+    if(vivo) return cab+'<div class="botoes"><button class="voto c" data-a="votar" data-v="c" aria-pressed="'+(meu==="c")+'"'+(meu?' disabled':'')+'>Cringe<small>'+(meu==="c"?'votado':'')+'</small></button><button class="voto b" data-a="votar" data-v="b" aria-pressed="'+(meu==="b")+'"'+(meu?' disabled':'')+'>Based<small>'+(meu==="b"?'votado':'')+'</small></button></div>'+
+      (meu?'<p class="nota" style="text-align:center">Voto dado. Agora reze pelo cardume.</p>':'');
+    return cab+'<section class="painel"><p class="rotulo">Você é tubarão. Quem leva a próxima mordida?</p><div class="alvos">'+(est.vivos||[]).map(id=>'<button class="alvo" data-a="apostar" data-id="'+esc(id)+'" aria-pressed="'+(aposta===id)+'"'+(aposta?' disabled':'')+'>'+esc((nomes[id]||{}).nome||"?")+'</button>').join("")+'</div></section>';
+  }
+  const x=est.res, perdi=(x.perdem||[]).indexOf(eu.id)>=0, morri=(x.mortos||[]).indexOf(eu.id)>=0, v=est.votos&&est.votos[eu.id];
+  let msg;
+  if(vivo){ msg=perdi?(morri?'<p class="grande nao">Virou tubarão</p>':'<p class="grande nao">Mordida! −1</p>'):'<p class="grande ok">Salvo pelo cardume</p>'; }
+  else { const ap=est.apostas&&est.apostas[eu.id], acertou=ap&&(x.perdem||[]).indexOf(ap)>=0; msg='<p class="grande '+(acertou?'ok':'nao')+'">'+(!ap?'Sem aposta':acertou?'Fome saciada +1':'Errou a presa')+'</p>'; }
+  return cab+'<section class="painel">'+msg+'<p class="nota" style="text-align:center">'+x.c+' cringe × '+x.b+' based'+(v?' · você votou '+(v==="b"?'based':'cringe'):vivo?' · você não votou':'')+'</p>'+(est.pq?'<p class="nota" style="text-align:center"><b>'+INST.sigla+':</b> '+(est.pq.c>=50?est.pq.c+'% dos brasileiros acham cringe':(100-est.pq.c)+'% dos brasileiros acham based')+'</p>':'')+'</section>';
+}
+function foneFim(est){
+  const V=est.vencedores||[], J=est.jog||{}, F=est.fichas, minha=F&&F.porId&&F.porId[eu.id], me=J[eu.id];
+  const ficha=minha&&me?'<section class="painel"><p class="rotulo">A sua ficha</p>'+radarSVG(minha.pts,F.media,me.cor)+'<ul class="ficha-stats"><li><span>Com o cardume</span><b>'+minha.maj+'%</b></li><li><span>Com o Brasil</span><b>'+minha.br+'%</b></li></ul></section>':'';
+  return '<section class="painel"><p class="rotulo">Fim de jogo</p><h2 class="chamada">'+(V.indexOf(eu.id)>=0?'Você sobreviveu!':'Venceram: '+esc(lista(V.map(id=>(J[id]||{}).nome||"?"))))+'</h2><p class="nota">Veja os prêmios na TV.</p></section>'+ficha;
+}
+function foneClique(b){
+  const est=sala&&sala.estado; if(!est) return; const n=est.n;
+  if(b.dataset.a==="vis"||b.dataset.a==="vis-sortear"){
+    const atual=Object.assign({},(sala.jogadores&&sala.jogadores[eu.id]&&sala.jogadores[eu.id].vis)||{});
+    if(b.dataset.a==="vis") atual[b.dataset.k]=b.dataset.v;
+    else { const pick=o=>{const k=Object.keys(o);return k[Math.floor(Math.random()*k.length)];}; atual.esp=pick(ESPECIES); atual.cab=pick(CABECAS); atual.ros=pick(ROSTOS); }
+    enviar("jogadores/"+eu.id+"/vis",atual); return;
+  }
+  if(b.dataset.a==="votar"){ enviar("votos/"+n+"/"+eu.id,b.dataset.v); if(navigator.vibrate) navigator.vibrate(30); }
+  else if(b.dataset.a==="apostar") enviar("apostas/"+n+"/"+eu.id,b.dataset.id);
+}
+
+/* ---------------- eventos ---------------- */
+document.addEventListener("click",e=>{ if(!EH_FONE) liberarAudio(); const b=e.target.closest("[data-a]"); if(!b||b.disabled) return; if(EH_FONE) foneClique(b); else agirTV(b.dataset.a,b.dataset); });
+document.addEventListener("submit",e=>{ e.preventDefault();
+  if(e.target.id==="form-entrar"){ const nm=$("#meu-nome").value.trim().slice(0,16); if(!nm) return;
+    eu={id:eu.id||novoId(),nome:nm}; guardar(CHAVE_FONE,eu); rede.set(base(SALA_FONE)+"/jogadores/"+eu.id,{nome:nm,entrou:Date.now()}); } });
+let trava=null;
+function manterTela(){ if(trava||!navigator.wakeLock) return; navigator.wakeLock.request("screen").then(w=>{trava=w;w.addEventListener("release",()=>{trava=null;});}).catch(()=>{}); }
+document.addEventListener("click",manterTela);
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") manterTela(); });
+
+if(EH_FONE){ desenharFone(); rede.ouvir(base(SALA_FONE),v=>{sala=v||{};desenharFone();}); }
+else{ h=abrir(CHAVE)||hostNovo(); const b0=hostNovo(); for(const k in b0) if(h[k]===undefined) h[k]=b0[k];
+  ligarSala(); desenhar(); if(h.fase==="jogo"&&h.r) armar(); }
+})();
+</script>
+</body>
+</html>
