@@ -11,8 +11,9 @@ Um jogo de festa sobre ficar com a maioria. A TV mostra uma situação ou uma co
 1. **A TV mostra um item.** Ele pode ser uma situação ("Chover num enterro") ou um gosto, como um objeto ou algo da cultura pop ("Um DVD do Michael Jackson").
 2. **Cada um vota Cringe ou Based** no celular, em poucos segundos.
 3. **Os peixes nadam para o lado que escolheram.** Quem ficou no lado menor perde uma vida. Empate não morde ninguém. Quem não votou a tempo fica boiando e também perde uma vida.
-4. **Sem vidas, você vira tubarão:** continua jogando e aposta em quem vai levar a próxima mordida.
-5. **Quando sobram 2 peixes, eles vencem juntos.**
+4. **A turma decide quando seguir:** o resultado e a pesquisa do INPEC ficam na tela. A rodada avança quando 2/3 dos jogadores tocam em "Pronto" no celular, tubarões incluídos, ou quando alguém toca em Próxima na TV.
+5. **Sem vidas, você vira tubarão:** continua jogando e aposta em quem vai levar a próxima mordida.
+6. **Quando sobram 2 peixes, eles vencem juntos.**
 
 ## A escalada
 
@@ -22,7 +23,7 @@ O nível acompanha as vidas perdidas pela turma: quanto mais mordidas, mais pesa
 2. Constrangimento
 3. Ácido
 4. South Park
-5. Humor negro
+5. Humor negro: morte, traição, segredos de família, dinheiro, corpo, fé e pequenos crimes. O jogo sorteia primeiro o tema e não repete os dois últimos, para nenhum dominar a reta final.
 
 Todos os níveis misturam situações com itens de **gosto**, como objetos, comidas e cultura pop. São eles que dividem a turma e quebram a lógica de que "quanto mais pesado, mais cringe".
 
@@ -55,16 +56,17 @@ O fim tem três telas:
 Cada jogador monta o próprio peixe no celular enquanto espera a partida começar:
 
 - **Espécie:** lambari, piranha, xaréu, pirarucu ou baiacu.
+- **Cores:** cor A para o corpo e cor B para as barbatanas e os detalhes, numa paleta fixa de 15 cores.
 - **Na cabeça:** boné, cartola, chapéu de palha ou laço.
 - **No rosto:** óculos escuros, óculos de grau, monóculo ou bigode.
 
-Também dá para sortear um visual. A cor vem da ordem de entrada.
+Também dá para sortear um visual. Sem escolher, a cor A vem da ordem de entrada e a cor B acompanha a espécie.
 
 A cara do peixe muda conforme as vidas acabam: ele começa feliz, fica preocupado e entra em pânico na última vida. As mordidas também ficam marcadas no corpo, para dar para ver mesmo de óculos: a primeira arranca um pedaço da cauda, a segunda um pedaço das costas e a terceira, no modo de 5 vidas, um pedaço da barriga. Quando morre, fica com olhos de X, um tom esverdeado de podre, manchas e linhas de fedor. Os vencedores ganham coroa.
 
 ## Destaques
 
-- **235 itens** nos 5 níveis, com cerca de 40% de gosto.
+- **331 itens** nos 5 níveis (71 no nível 4 e 118 no nível 5), com cerca de 40% de gosto.
 - **3, 5 ou 7 vidas** (padrão 5) e **8, 12 ou 15 segundos** para votar (padrão 12). Com 5 vidas, uma partida tem perto de 25 rodadas, uns 15 a 20 minutos.
 
 ## Requisitos
